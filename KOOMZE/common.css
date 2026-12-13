@@ -18,8 +18,6 @@
     --theme-glow: rgba(227,63,63,0.25);
     --shadow: rgba(0,0,0,0.08);
     --shadow-lg: rgba(0,0,0,0.12);
-    --scanline: rgba(0,0,0,0.02);
-    --grid-color: rgba(0,0,0,0.04);
     --radius-sm: 12px;
     --radius: 20px;
     --radius-lg: 28px;
@@ -39,21 +37,6 @@ body {
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
     transition: background 0.3s ease, color 0.2s ease;
 }
-body::before {
-    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background:
-        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px),
-        linear-gradient(180deg, var(--grid-color) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse 70% 80% at 50% 30%, rgba(0,0,0,0.35) 0%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 30%, rgba(0,0,0,0.35) 0%, transparent 100%);
-}
-body::after {
-    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background: repeating-linear-gradient(0deg, transparent, transparent 2px, var(--scanline) 2px, var(--scanline) 4px);
-    opacity: 0.4;
-}
-
 /* ========== Top Bar ========== */
 .top-bar {
     display: flex; justify-content: space-between; align-items: center; padding: 10px 28px;
@@ -73,8 +56,10 @@ body::after {
 .top-bar:not(.scrolled) .dropdown-toggle {
     color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
 }
+.top-bar:not(.scrolled) :is(.nav-link, .dropdown-toggle):is(:hover, :focus-visible) {
+    color: var(--theme); background: var(--card); text-shadow: none;
+}
 /* Transparent top bar: dark icons → white, matching text color */
-.top-bar:not(.scrolled) .nav-icon,
 .top-bar:not(.scrolled) .lang-icon,
 .top-bar:not(.scrolled) .logo-img {
     filter: brightness(0) invert(1);
@@ -99,18 +84,15 @@ body::after {
     box-shadow: 0 4px 20px var(--shadow); transform: translateY(-1px);
 }
 .nav-link.active, .dropdown-toggle.active {
-    color: var(--theme); border-bottom: 2px solid var(--theme);
+    color: var(--theme);
     background: transparent; border-radius: 0; box-shadow: none;
 }
 /* Nav icon inside links */
-.nav-icon { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; transition: filter 0.35s ease; }
 .footer-icon { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; vertical-align: middle; }
 .lang-icon { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; transition: filter 0.35s ease; }
 
 /* ========== Dropdown Menu ========== */
 .dropdown { position: relative; display: inline-block; }
-.dropdown-toggle::after { content: '▾'; font-size: 11px; transition: transform 0.25s; margin-left: 2px; }
-.dropdown.open .dropdown-toggle::after { transform: rotate(180deg); }
 .dropdown-menu {
     position: absolute; top: 100%; left: 50%;
     transform: translateX(-50%) translateY(-6px); margin-top: 10px;
@@ -167,7 +149,7 @@ body::after {
 }
 .social-qr img { width: 120px; height: 120px; object-fit: contain; display: block; border-radius: 8px; }
 .social-platform:hover .social-qr { display: block; }
-.social-sep { color: var(--border2); margin: 0 6px; }
+.social-platform + .social-platform { margin-left: 22px; }
 
 /* ========== Language Toggle ========== */
 .lang-zh, .lang-tw, .lang-en { display: none; }
@@ -179,6 +161,9 @@ html[lang="zh-TW"] span.lang-tw { display: inline; }
 html[lang="en"] span.lang-en { display: inline; }
 
 /* ========== Shared Media Queries (Navigation) ========== */
+@media (max-width: 1280px) {
+    .nav-link, .dropdown-toggle { padding-inline: 12px; }
+}
 @media (max-width: 768px) {
     :root { --topbar-h: 48px; }
     .top-bar { padding: 8px 14px; gap: 6px; }
@@ -199,12 +184,74 @@ html[lang="en"] span.lang-en { display: inline; }
     from { opacity: 0; }
     to   { opacity: 1; }
 }
-@keyframes spin {
-    to { transform: rotate(360deg); }
+/* Motion follows the moving part of each control. */
+.site-icon {
+    display: inline-block; vertical-align: middle; flex: none; width: 20px; height: 20px;
+    fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    pointer-events: none;
+}
+.site-icon .part { transform-box: fill-box; transform-origin: center; }
+.nav-links .site-icon { width: 18px; height: 18px; }
+.icon-driver {
+    background-color: currentColor;
+    -webkit-mask: url("Pictures/components/驱动.svg") center / contain no-repeat;
+    mask: url("Pictures/components/驱动.svg") center / contain no-repeat;
+}
+.nav-links .icon-chevron { width: 14px; height: 14px; transition: transform .2s; }
+.dropdown.open .icon-chevron { transform: rotate(180deg); }
+.top-bar:not(.scrolled) .nav-link.active .site-icon { color: #ff6262; }
+.nav-link.active, .dropdown-toggle.active { font-weight: 750; }
+@keyframes drawIcon { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pressKey { 45% { transform: translateY(2px); } }
+@keyframes focusLens { 50% { transform: scale(.65); } }
+@keyframes moveArrow { 45% { transform: translateX(3px); } }
+@keyframes moveBack { 45% { transform: translateX(-3px); } }
+@keyframes downloadIcon { 45% { transform: translateY(3px); } }
+@keyframes unpack { 0%, 100% { transform: translateY(2px); opacity: .35; } 50% { transform: translateY(-2px); opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+    .icon-driver { transition: transform .8s ease-in-out; }
+    .nav-link:is(:hover, :focus-visible) .icon-driver { transform: rotate(480deg); }
+    .nav-arrival .active .site-icon path,
+    .driver-section-title .site-icon path, .intro-title .site-icon path,
+    .terms-header .site-icon path, .terms-section.in-view .site-icon path,
+    .cat.active .site-icon path, .color-option[aria-pressed="true"] .site-icon path {
+        stroke-dasharray: 1; animation: drawIcon .55s ease-out backwards;
+    }
+    .driver-section-title .site-icon path, .intro-title .site-icon path { animation-delay: .25s; }
+    :where(a,button,[role="button"]):is(:hover,:focus-visible) .site-icon .part {
+        stroke-dasharray: 1; animation: drawIcon .42s ease-out;
+    }
+    :is(a,button):is(:hover,:focus-visible) .icon-download .part { animation-name: downloadIcon; }
+    button:is(:hover,:focus-visible) :is(.icon-keyboard,.icon-mouse,.icon-accessory) .part { animation-name: pressKey; }
+    button:is(:hover,:focus-visible) :is(.icon-camera,.icon-speaker) .part { animation-name: focusLens; }
+    a:is(:hover,:focus-visible) .icon-forward { animation: moveArrow .42s; }
+    a:is(:hover,:focus-visible) .icon-back { animation: moveBack .42s; }
+    .page-loader:not(.hidden) .loading-stack path { animation: unpack 1.05s ease-in-out infinite; }
+    .page-loader:not(.hidden) .loading-stack path:nth-child(2) { animation-delay: .13s; }
+    .page-loader:not(.hidden) .loading-stack path:nth-child(3) { animation-delay: .26s; }
 }
 
 /* ========== Shared Entry Animations ========== */
-.top-bar { animation: fadeIn 0.5s ease both; }
+.top-bar::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--theme), var(--theme2));
+    transform-origin: left;
+    transform: scaleX(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .top-bar.nav-arrival::after {
+        animation: navSweep .95s cubic-bezier(.25, .1, .3, 1);
+    }
+}
+@keyframes navSweep {
+    from { transform: scaleX(0); opacity: 1; }
+    73%, 83% { transform: scaleX(1); opacity: 1; }
+    to { transform: scaleX(1); opacity: 0; }
+}
 .footer  { animation: fadeIn 0.6s ease both; animation-delay: 0.4s; }
 
 /* ========== Page Loader（全局加载动画） ========== */
@@ -219,12 +266,9 @@ html[lang="en"] span.lang-en { display: inline; }
 .page-loader.hidden {
     opacity: 0; visibility: hidden; pointer-events: none;
 }
-.page-loader .spinner {
-    width: 48px; height: 48px;
-    border: 4px solid var(--border);
-    border-top-color: var(--theme);
-    border-radius: 50%;
-    animation: spin 0.75s linear infinite;
+.loading-stack {
+    width: 52px; height: 52px; stroke: var(--theme); stroke-width: 3;
+    stroke-linecap: round; stroke-linejoin: round; fill: none;
 }
 .page-loader .loader-text {
     color: var(--text2); font-size: 14px; font-weight: 500;

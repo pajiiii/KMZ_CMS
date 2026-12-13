@@ -1,84 +1,86 @@
-.theme--retro {
-  /* -------- DEFAULT KEYBOARD THEME | RETRO -------- */
-  /* - INSPIRED BY KBParadise VX80 Olivette Neo TKL - */
+:root {
+  color-scheme: light;
+  --page: #f5f6fa;
+  --paper: #fff;
+  --ink: #1a1a2e;
+  --muted: #5a5a72;
+  --line: #e5e5ec;
+  --accent: #e33f3f;
+  --strong: #c92c33;
+  --soft: #ffe5e6;
+  --hover: #f3f3f7;
+  --track: #d5d5df;
+  --glow: #ffbabc77;
+  --stripe: #ffffff72;
+  --shadow: #37213212;
 
-  --key-border-radius: 0.6rem;
-
-  --box-shadow-keycaps: var(--box-shadow-keycaps-value)
-    var(--color-keycaps-shadow);
-  --box-shadow-keycaps-hover: var(--box-shadow-keycaps-hover-value)
-    var(--color-keycaps-shadow);
-
-  --box-shadow-keycaps-accent: var(--box-shadow-keycaps-value)
-    var(--color-keycaps-shadow-accent);
-  --box-shadow-keycaps-accent-hover: var(--box-shadow-keycaps-hover-value)
-    var(--color-keycaps-shadow-accent);
-
-  --box-shadow-keycaps-pressed: var(--box-shadow-keycaps-value)
-    var(--color-keycaps-shadow-pressed);
-  --box-shadow-keycaps-pressed-hover: var(--box-shadow-keycaps-hover-value)
-    var(--color-keycaps-shadow-pressed);
-
-  --color-keyboard: #3c3e4a;
-  --color-keyboard-border: #303642;
-
-  --color-keycaps-legends: #555;
-  --color-keycaps-bg: #f8f9fa;
-  --color-keycaps-shadow: #adb5bd;
-
-  --color-keycaps-legends-accent: #555;
-  --color-keycaps-bg-accent: #e2e3e6;
-  --color-keycaps-shadow-accent: #97a0a8;
-
-  --color-keycaps-legends-pressing: #f03e3e;
-
-  --color-keycaps-legends-pressed: #080e42;
-  --color-keycaps-bg-pressed: #a4a9b0;
-  --color-keycaps-shadow-pressed: #7f8489;
+  /* Keyboard housing, keycaps and indicators */
+  --body1: #f7f8fa;
+  --body2: #d8dae1;
+  --edge: #b8bac4;
+  --lip: #c3c6cf;
+  --cap1: white;
+  --cap2: #fafafd;
+  --mod1: #eff0f6;
+  --mod2: #e5e7ef;
+  --side: #d1d3dc;
+  --sideMod: #c2c5d1;
+  --glyph: #272838;
+  --glint: #ffffffdf;
+  --done1: #ffdadd;
+  --done2: #ffbfc3;
+  --doneInk: #911b23;
+  --doneSide: #e38d95;
+  --press1: #ff5252;
+  --press2: #dc2733;
+  --pressInk: white;
+  --pressSide: #b01d24;
+  --slot: #aaadba;
+  --outline: #24243435;
+  --baseShadow: #35283928;
 }
 
-.theme--navy-blue {
-  /* -------- OPTIONAL KEYBOARD THEME | NAVY BLUE -------- */
-  /* ------- INSPIRED BY Keychron Q3 QMK NAVY BLUE ------- */
-
-  --key-border-radius: 1.2rem;
-
-  --box-shadow-keycaps-value: inset 0 -0.2rem 0 0.3rem;
-  --box-shadow-keycaps-hover-value: inset 0 -0.1rem 0 0.2rem;
-
-  --box-shadow-keycaps: var(--box-shadow-keycaps-value)
-    var(--color-keycaps-shadow);
-  --box-shadow-keycaps-hover: var(--box-shadow-keycaps-hover-value)
-    var(--color-keycaps-shadow);
-
-  --box-shadow-keycaps-accent: var(--box-shadow-keycaps-value)
-    var(--color-keycaps-shadow-accent);
-  --box-shadow-keycaps-accent-hover: var(--box-shadow-keycaps-hover-value)
-    var(--color-keycaps-shadow-accent);
-
-  --box-shadow-keycaps-pressed: var(--box-shadow-keycaps-value)
-    var(--color-keycaps-shadow-pressed);
-  --box-shadow-keycaps-pressed-hover: var(--box-shadow-keycaps-hover-value)
-    var(--color-keycaps-shadow-pressed);
-
-  --color-keyboard: #2a309c;
-  --color-keyboard-border: #21267e;
-
-  --color-keycaps-legends: #fff;
-  --color-keycaps-bg: #3d489b;
-  --color-keycaps-shadow: #1c2880;
-
-  --color-keycaps-legends-accent: #fff;
-  --color-keycaps-bg-accent: #4f71e4;
-  --color-keycaps-shadow-accent: #2e43ad;
-
-  --color-keycaps-legends-pressing: #f03e3e;
-
-  --color-keycaps-legends-pressed: #555;
-  --color-keycaps-bg-pressed: #f8f9fa;
-  --color-keycaps-shadow-pressed: #adb5bd;
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #17181e;
+  --paper: #24252d;
+  --ink: #fafaff;
+  --muted: #c0c1cc;
+  --line: #3d3d48;
+  --accent: #ff5a60;
+  --strong: #ff9094;
+  --soft: #54282e;
+  --hover: #383841;
+  --track: #545461;
+  --glow: #bd243839;
+  --stripe: #ffffff05;
+  --shadow: #0003;
+  --body1: #464751;
+  --body2: #30313a;
+  --edge: #23242d;
+  --lip: #25262d;
+  --cap1: #595a66;
+  --cap2: #494a56;
+  --mod1: #41424d;
+  --mod2: #383943;
+  --side: #30313b;
+  --sideMod: #272832;
+  --glyph: #fafaff;
+  --glint: #ffffff29;
+  --done1: #89414a;
+  --done2: #78303b;
+  --doneInk: #ffe9e9;
+  --doneSide: #531d29;
+  --slot: #20212a;
+  --outline: #09090d75;
+  --baseShadow: #0006;
 }
-
-/* *** You can define more themes here... *** */
-/* Be sure to also write the essential codes for 
-added themes in both index.html & style.css */
+[data-theme="dark"] .top-bar {
+  --theme: var(--accent);
+  --text: var(--ink);
+  --text2: var(--muted);
+  --card2: var(--hover);
+  --border: var(--line);
+}
+[data-theme="dark"] :is(.top-bar.scrolled, .dropdown-menu) { background: #24252df5; }
+[data-theme="dark"] .top-bar img { filter: invert(1); }

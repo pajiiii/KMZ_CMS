@@ -1,446 +1,356 @@
-<!--
-    键盘测试模块基于
-    KeyboardTester (https://github.com/Mostafa-Abbasi/KeyboardTester)
-    Copyright © 2023 mostafa-abbasi
-    遵循 MIT 许可证
--->
-<!DOCTYPE html>
-<html lang="ZH-CN">
+<!doctype html>
+<html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>KOOMZE 科曼者 | 键盘测试</title>
-    <link rel="icon" type="image/png" href="../favicon.png">
-    <meta
-      name="description"
-      content="在线键盘测试"
-    />
-
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/segoe-fonts@1.0.1/segoe-fonts.min.css"
-    />
+    <meta name="description" content="KOOMZE 在线键盘测试，支持六种键盘配列、多键同时检测和按键统计。" />
+    <link rel="icon" href="../favicon.png" type="image/png" />
+    <link rel="stylesheet" href="../common.css" />
     <link rel="stylesheet" href="css/general.css" />
     <link rel="stylesheet" href="css/themes.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/queries.css" />
+    <script defer src="../common.js"></script>
     <script defer src="script.js"></script>
-    <style>
-      /* ========== 返回主页悬浮按钮 ========== */
-      .back-home-fab {
-        position: fixed;
-        top: 32px;
-        left: 32px;
-        z-index: 9999;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 18px 33px;
-        border-radius: 28px;
-        border: none;
-        background: rgba(18, 20, 29, 0.88);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        color: #fff;
-        font-size: 1.5rem;
-        font-weight: 500;
-        letter-spacing: 0.3px;
-        text-decoration: none;
-        cursor: pointer;
-        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
-                    box-shadow 0.3s ease,
-                    background 0.3s ease;
-      }
-      .back-home-fab:hover {
-        transform: translateY(3px) scale(1.04);
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-        background: rgba(18, 20, 29, 0.95);
-      }
-      .back-home-fab svg {
-        width: 30px;
-        height: 30px;
-        fill: #fff;
-      }
-    </style>
   </head>
   <body>
-    <!-- 返回主页悬浮按钮 -->
-    <a href="../Main.html" class="back-home-fab" title="返回主页">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
-        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
-      </svg>
-      返回主页
-    </a>
-    <header>
-      <section class="intro">
-        <h1 class="heading-primary title center-text">
-          <span>键盘测试</span>
-        </h1>
-        <p class="paragraph description center-text">
-          这是一个在线键盘测试工具，您可以使用它来测试您的键盘按键是否正常工作。
-          只需按下键盘上的任意按键，您将看到相应的按键在屏幕上被高亮显示。
-          注意：Fn键为硬件功能键，无法在此测试中被检测到。
-        </p>
-      </section>
-    </header>
-
-    <main>
-      <div class="theme-and-layout">
-        <div></div>
-        <div class="slider-container">
-          <output class="slider-value">Full</output>
-          <input
-            type="range"
-            min="1"
-            max="3"
-            value="1"
-            class="slider"
-            id="layoutSlider"
-          />
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.4" />
+        <path d="M9.4 9a2.65 2.65 0 1 1 4 2.3c-1.2.7-1.4 1.3-1.4 2.2M12 17h.01" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20.8 14A9.2 9.2 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19" />
+      </symbol>
+      <symbol id="i-full" viewBox="0 0 24 24"><path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15" /></symbol>
+      <symbol id="i-exit" viewBox="0 0 24 24"><path d="M3.5 9H9V3.5m6 0V9h5.5m0 6H15v5.5m-6 0V15H3.5" /></symbol>
+      <symbol id="i-pause" viewBox="0 0 16 16">
+        <rect x="3" y="2" width="3.5" height="12" rx="1" />
+        <rect x="9.5" y="2" width="3.5" height="12" rx="1" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 16 16"><path d="M3 2v12l11-6z" /></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 11a8.5 8.5 0 1 1 2 6.5M3.5 4.5V11H10" /></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5m0-9v.1" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="4" />
+        <path d="m8.6 15.5 3.4-8 3.4 8M10 13h4" />
+      </symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5" /></symbol>
+      <symbol id="i-progress" viewBox="0 0 24 24">
+        <path d="M12 3v9h9a9 9 0 1 1-9-9Zm4 .8A9 9 0 0 1 20.2 8" />
+      </symbol>
+      <symbol id="i-win" viewBox="0 0 24 24">
+        <path d="M1 1h10v10H1zm12 0h10v10H13zM1 13h10v10H1zm12 0h10v10H13z" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <rect x="5" y="3" width="14" height="18" rx="1.5" />
+        <path d="M8.5 8h7m-7 4h7m-7 4h5" />
+      </symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7" /></symbol>
+      <symbol id="i-enter" viewBox="0 0 24 24"><path d="M21 5v10H3m5-5-5 5 5 5" /></symbol>
+      <symbol id="i-shift" viewBox="0 0 24 24"><path d="M12 3 2 13h6v7h8v-7h6z" /></symbol>
+      <symbol id="i-tab" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m5 14H4l4 4" /></symbol>
+    </svg>
+    <header class="top-bar scrolled" id="topBar">
+      <a href="../Main.html" class="logo-link">
+        <img class="logo-img" src="../Pictures/components/KOOMZE.png" alt="KOOMZE" />
+      </a>
+      <nav class="nav-links" id="siteLinks">
+        <a href="../Main.html" class="nav-link"
+          ><i data-icon="home"></i><span class="lang-zh">主页</span
+          ><span class="lang-tw">首頁</span><span class="lang-en">Home</span></a
+        >
+        <div class="dropdown">
+          <a href="../Product.html?category=keyboard" class="dropdown-toggle"
+            ><span class="lang-zh">键盘</span><span class="lang-tw">鍵盤</span
+            ><span class="lang-en">Keyboards</span></a
+          >
+          <div class="dropdown-menu" data-category="keyboard"></div>
         </div>
-
-        <section class="theme-section">
-          <div class="retro" aria-label="retro theme option">
-            <div class="theme-color"></div>
-            <div class="theme-color"></div>
-            <div class="theme-color"></div>
-            <div class="theme-color"></div>
+        <div class="dropdown">
+          <a href="../Product.html?category=mouse" class="dropdown-toggle"
+            ><span class="lang-zh">鼠标</span><span class="lang-tw">滑鼠</span><span class="lang-en">Mice</span></a
+          >
+          <div class="dropdown-menu" data-category="mouse"></div>
+        </div>
+        <div class="dropdown">
+          <a href="../Product.html?category=earphone" class="dropdown-toggle"
+            ><span class="lang-zh">耳机</span><span class="lang-tw">耳機</span
+            ><span class="lang-en">Headsets</span></a
+          >
+          <div class="dropdown-menu" data-category="earphone"></div>
+        </div>
+        <div class="dropdown">
+          <a href="../Product.html?category=speaker" class="dropdown-toggle"
+            ><span class="lang-zh">音箱</span><span class="lang-tw">喇叭</span
+            ><span class="lang-en">Speakers</span></a
+          >
+          <div class="dropdown-menu" data-category="speaker"></div>
+        </div>
+        <div class="dropdown">
+          <a href="../Product.html?category=camera" class="dropdown-toggle"
+            ><span class="lang-zh">相机</span><span class="lang-tw">相機</span
+            ><span class="lang-en">Camera</span></a
+          >
+          <div class="dropdown-menu" data-category="camera"></div>
+        </div>
+        <a href="../Product.html?view=driver" class="nav-link"
+          ><i class="site-icon icon-driver" aria-hidden="true"></i><span class="lang-zh"
+            >驱动支持</span
+          ><span class="lang-tw">驅動支援</span><span class="lang-en">Drivers</span></a
+        >
+        <a href="index.html" aria-current="page" class="nav-link active"
+          ><i data-icon="test"></i><span class="lang-zh"
+            >键盘测试</span
+          ><span class="lang-tw">鍵盤測試</span><span class="lang-en">Keyboard Test</span></a
+        >
+      </nav>
+      <div class="top-right">
+        <label class="lang-switch" title="切换语言">
+          <img class="lang-icon" src="../Pictures/components/多语言.svg" alt="语言" />
+          <select class="lang-select" id="langSelect" aria-label="切换语言">
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="en">ENGLISH</option>
+          </select>
+        </label>
+        <button
+          type="button"
+          id="menuButton"
+          aria-expanded="false"
+          aria-label="导航菜单"
+          aria-controls="siteLinks"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="intro" aria-label="测试选项">
+        <div>
+          <div class="heading">
+            <h1>
+              <svg class="test-icon" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M3 11V6q0-3 3-3h5m18 0h5q3 0 3 3v5M3 29v5q0 3 3 3h5m18 0h5q3 0 3-3v-5" />
+                <g class="test-cap">
+                  <path d="M9 22v5a4 4 0 0 0 4 4h14a4 4 0 0 0 4-4v-5" />
+                  <rect x="9" y="9" width="22" height="17.5" rx="4.5" />
+                  <path class="check" d="m15.5 17.5 3 3 6-6" />
+                </g>
+              </svg>
+              <span
+                ><span class="lang-zh">键盘测试</span><span class="lang-tw">鍵盤測試</span
+                ><span class="lang-en">Keyboard Test</span></span
+              >
+            </h1>
+            <button type="button" id="toggle" class="status" title="暂停检测">
+              <svg class="signal" viewBox="0 0 28 24" aria-hidden="true">
+                <path d="M2 9v6" />
+                <path d="M8 5v14" />
+                <path d="M14 2v20" />
+                <path d="M20 6v12" />
+                <path d="M26 9v6" />
+              </svg>
+              <svg class="action" aria-hidden="true"><use href="#i-pause" /></svg>
+              <span>检测中</span>
+            </button>
           </div>
-          <div class="navy-blue" aria-label="navy-blue theme option">
-            <div class="theme-color"></div>
-            <div class="theme-color"></div>
-            <div class="theme-color"></div>
-            <div class="theme-color"></div>
+          <p id="sub" class="sub" aria-live="polite">按任意键开始，支持多键同时测试</p>
+        </div>
+        <div class="picker">
+          <div class="layoutTitle">
+            <label for="layout"
+              ><span class="lang-zh">键盘配列</span><span class="lang-tw">鍵盤配列</span
+              ><span class="lang-en">Layout</span></label
+            ><output id="layoutName" for="layout">87 键 · TKL</output>
           </div>
+          <div class="scale">
+            <div class="rail">
+              <div class="ticks"></div>
+              <div class="thumb"></div>
+              <input type="range" id="layout" min="0" max="5" step="1" value="3" aria-label="键盘配列" />
+            </div>
+            <div class="steps"></div>
+          </div>
+        </div>
+      </section>
+      <div class="device">
+        <div class="housing">
+          <div id="shell" aria-hidden="true"></div>
+          <div class="meta">
+            <div class="legend">
+              <span
+                ><i class="swatch"></i><span class="lang-zh">未测试</span><span class="lang-tw">未測試</span
+                ><span class="lang-en">Untested</span></span
+              ><span
+                ><i class="swatch down"></i><span class="lang-zh">按下</span><span class="lang-tw">按下</span
+                ><span class="lang-en">Down</span></span
+              ><span
+                ><i class="swatch done"></i><span class="lang-zh">已测试</span><span class="lang-tw">已測試</span
+                ><span class="lang-en">Tested</span></span
+              >
+              <button type="button" id="zoom" aria-pressed="false">放大</button>
+            </div>
+            <div class="tools">
+              <button type="button" id="help" class="help" aria-label="使用说明" title="使用说明">
+                <svg aria-hidden="true"><use href="#i-help" /></svg
+                ><span
+                  ><span class="lang-zh">使用说明</span><span class="lang-tw">使用說明</span
+                  ><span class="lang-en">Help</span></span
+                >
+              </button>
+              <i class="sep"></i>
+              <button type="button" id="theme" aria-label="切换深色模式" title="切换深色模式">
+                <svg aria-hidden="true"><use href="#i-moon" /></svg>
+              </button>
+              <button type="button" id="full" aria-label="全屏测试" title="全屏测试">
+                <svg aria-hidden="true"><use href="#i-full" /></svg>
+              </button>
+            </div>
+          </div>
+          <div
+            id="stage"
+            tabindex="0"
+            role="group"
+            aria-label="实体键盘测试区"
+            aria-describedby="sub"
+            aria-keyshortcuts="Escape"
+          >
+            <div id="board" aria-hidden="true">
+              <div id="keys"></div>
+            </div>
+          </div>
+        </div>
+        <section class="metrics" aria-label="测试结果">
+          <div class="block progress">
+            <div class="progressHead">
+              <span class="metricTitle"
+                ><svg aria-hidden="true"><use href="#i-progress" /></svg><span class="lang-zh">测试进度</span
+                ><span class="lang-tw">測試進度</span><span class="lang-en">Progress</span></span
+              >
+              <span class="amount"
+                ><span id="tested">0</span><small> / <span id="total">87</span></small></span
+              >
+            </div>
+            <div
+              class="track"
+              role="progressbar"
+              aria-label="已检测按键"
+              aria-valuemin="0"
+              aria-valuemax="87"
+              aria-valuenow="0"
+            >
+              <div id="fill"></div>
+            </div>
+          </div>
+          <i class="divider"></i>
+          <div class="block">
+            <span class="metricTitle"
+              ><svg aria-hidden="true"><use href="#i-key" /></svg><span id="keyTitle">当前按键</span></span
+            >
+            <div class="value" id="current">—</div>
+          </div>
+          <i class="divider"></i>
+          <div class="block">
+            <span class="metricTitle"
+              ><svg aria-hidden="true"><use href="#i-activity" /></svg><span class="lang-zh">按键次数</span
+              ><span class="lang-tw">按鍵次數</span><span class="lang-en">Presses</span></span
+            >
+            <div class="value" id="count">0</div>
+          </div>
+          <button type="button" class="reset" id="reset">
+            <svg aria-hidden="true"><use href="#i-reset" /></svg><span class="lang-zh">重新测试</span
+            ><span class="lang-tw">重新測試</span><span class="lang-en">Reset</span>
+          </button>
         </section>
       </div>
-
-      <div class="keyboard full-size">
-        <!-- contains "ESC" & Function (F1-F12) -->
-        <section class="function region">
-          <div class="key escape">ESC</div>
-          <div class="empty-space-between-keys" aria-hidden="true"></div>
-          <div class="key f1">F1</div>
-          <div class="key f2">F2</div>
-          <div class="key f3">F3</div>
-          <div class="key f4">F4</div>
-          <div class="empty-space-between-keys" aria-hidden="true"></div>
-          <div class="key f5">F5</div>
-          <div class="key f6">F6</div>
-          <div class="key f7">F7</div>
-          <div class="key f8">F8</div>
-          <div class="empty-space-between-keys" aria-hidden="true"></div>
-          <div class="key f9">F9</div>
-          <div class="key f10">F10</div>
-          <div class="key f11">F11</div>
-          <div class="key f12">F12</div>
-        </section>
-
-        <!-- contains Top-Located Control (Prt Sc|Scr lck|Pause) keys -->
-        <section class="system-control region">
-          <div class="key printscreen key--accent-color">Prt Sc</div>
-          <div class="key scrolllock key--accent-color">Scr Lk</div>
-          <div class="key pause key--accent-color">Pause</div>
-        </section>
-
-        <!-- contains Modifier/Control (Ctrl|Alt|etc.) & Alpha (A-Z) keys -->
-        <section class="typewriter region">
-          <!-- number row (`, 1, 2, etc.) -->
-          <div class="first-row">
-            <div class="key backquote key--sublegend key--accent-color">
-              <span>~</span> <span>`</span>
-            </div>
-            <div class="key digit1">1</div>
-            <div class="key digit2">2</div>
-            <div class="key digit3">3</div>
-            <div class="key digit4">4</div>
-            <div class="key digit5">5</div>
-            <div class="key digit6">6</div>
-            <div class="key digit7">7</div>
-            <div class="key digit8">8</div>
-            <div class="key digit9">9</div>
-            <div class="key digit0">0</div>
-            <div class="key minus key--sublegend">
-              <span>&minus;</span> <span>&dash;</span>
-            </div>
-            <div class="key equal key--sublegend">
-              <span>&plus;</span><span>&equals;</span>
-            </div>
-            <div class="key backspace key--accent-color">Backspace</div>
-          </div>
-
-          <!-- qwerty row (tab, \, q, w, etc.) -->
-          <div class="second-row">
-            <div class="key tab key--accent-color">Tab</div>
-            <div class="key keyq">Q</div>
-            <div class="key keyw">W</div>
-            <div class="key keye">E</div>
-            <div class="key keyr">R</div>
-            <div class="key keyt">T</div>
-            <div class="key keyy">Y</div>
-            <div class="key keyu">U</div>
-            <div class="key keyi">I</div>
-            <div class="key keyo">O</div>
-            <div class="key keyp">P</div>
-            <div class="key bracketleft key--sublegend">
-              <span>&lbrace;</span> <span>&lbrack;</span>
-            </div>
-            <div class="key bracketright key--sublegend">
-              <span>&rbrace;</span> <span>&rbrack;</span>
-            </div>
-            <div class="key backslash key--sublegend key--accent-color">
-              <span>&vert;</span><span>&Backslash;</span>
-            </div>
-          </div>
-
-          <!-- asdfg row (caps, enter, a, s, etc.) -->
-          <div class="third-row">
-            <div class="key capslock key--accent-color">Caps</div>
-            <div class="key keya">A</div>
-            <div class="key keys">S</div>
-            <div class="key keyd">D</div>
-            <div class="key keyf">F</div>
-            <div class="key keyg">G</div>
-            <div class="key keyh">H</div>
-            <div class="key keyj">J</div>
-            <div class="key keyk">K</div>
-            <div class="key keyl">L</div>
-            <div class="key semicolon key--sublegend">
-              <span>&colon;</span> <span>&semi;</span>
-            </div>
-            <div class="key quote key--sublegend">
-              <span>&quot;</span> <span>&apos;</span>
-            </div>
-            <div class="key enter key--accent-color">
-              <span>&LongLeftArrow;</span>
-            </div>
-          </div>
-
-          <!-- zxcvb row (left and right shift, <, >, ?, etc.) -->
-          <div class="fourth-row">
-            <div class="key shiftleft key--accent-color">Shift</div>
-            <div class="key keyz">Z</div>
-            <div class="key keyx">X</div>
-            <div class="key keyc">C</div>
-            <div class="key keyv">V</div>
-            <div class="key keyb">B</div>
-            <div class="key keyn">N</div>
-            <div class="key keym">M</div>
-            <div class="key comma key--sublegend">
-              <span>&lt;</span> <span>&comma;</span>
-            </div>
-            <div class="key period key--sublegend">
-              <span>&gt;</span> <span>&period;</span>
-            </div>
-            <div class="key slash key--sublegend">
-              <span>&quest;</span> <span>&sol;</span>
-            </div>
-            <div class="key shiftright key--accent-color">Shift</div>
-          </div>
-
-          <!-- bottom row (ctrl, fn, win, alt, space, etc.) -->
-          <div class="fifth-row">
-            <div class="key controlleft key--accent-color">Ctrl</div>
-            <!-- Added OSLeft for firefox support -->
-            <div
-              class="key metaleft osleft key--accent-color"
-              aria-label="Left Windows key"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 4875 4875"
-                aria-label="Left Windows key icon"
-              >
-                <path
-                  d="M0 0h2311v2310H0zm2564 0h2311v2310H2564zM0 2564h2311v2311H0zm2564 0h2311v2311H2564"
-                />
-              </svg>
-            </div>
-            <div class="key altleft key--accent-color">Alt</div>
-            <div class="key space key--accent-color" aria-label="Space">
-              <span>&UnderBar;&UnderBar;&UnderBar;&UnderBar;</span>
-            </div>
-            <div class="key altright key--accent-color">Alt</div>
-            <!-- Added OSRight for firefox support -->
-            <div
-              class="key metaright osright key--accent-color"
-              aria-label="Right Windows key"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 4875 4875"
-                aria-label="Right Windows key icon"
-              >
-                <path
-                  d="M0 0h2311v2310H0zm2564 0h2311v2310H2564zM0 2564h2311v2311H0zm2564 0h2311v2311H2564"
-                />
-              </svg>
-            </div>
-            <div
-              class="key contextmenu key--accent-color"
-              aria-label="Context Menu key"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 100 100"
-                aria-label="Context Menu key icon"
-              >
-                <rect
-                  x="10"
-                  y="10"
-                  width="80"
-                  height="80"
-                  rx="2"
-                  ry="2"
-                  stroke-width="7"
-                />
-                <rect
-                  x="25"
-                  y="30"
-                  width="50"
-                  height="4.5"
-                  rx="2"
-                  ry="2"
-                  stroke-width="4.5"
-                />
-                <rect
-                  x="25"
-                  y="47.5"
-                  width="50"
-                  height="4.5"
-                  rx="2"
-                  ry="2"
-                  stroke-width="4.5"
-                />
-                <rect
-                  x="25"
-                  y="65"
-                  width="50"
-                  height="4.5"
-                  rx="2"
-                  ry="2"
-                  stroke-width="4.5"
-                />
-              </svg>
-            </div>
-            <div class="key controlright key--accent-color">Ctrl</div>
-          </div>
-        </section>
-
-        <!-- contains Navigation (PgUp|PgDn|etc.) & Arrow keys -->
-        <section class="navigation region">
-          <div class="key insert key--accent-color">Insert</div>
-          <div class="key home key--accent-color">Home</div>
-          <div class="key pageup key--accent-color">Pg Up</div>
-          <div class="key delete key--accent-color">Delete</div>
-          <div class="key end key--accent-color">End</div>
-          <div class="key pagedown key--accent-color">Pg Dn</div>
-          <div class="key arrowup" aria-label="Up Arrow key">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              enable-background="new 0 0 32 32"
-              viewBox="0 0 32 32"
-              aria-label="Up Arrow"
-            >
-              <path
-                d="M18.221,7.206l9.585,9.585c0.879,0.879,0.879,2.317,0,3.195l-0.8,0.801c-0.877,0.878-2.316,0.878-3.194,0  l-7.315-7.315l-7.315,7.315c-0.878,0.878-2.317,0.878-3.194,0l-0.8-0.801c-0.879-0.878-0.879-2.316,0-3.195l9.587-9.585  c0.471-0.472,1.103-0.682,1.723-0.647C17.115,6.524,17.748,6.734,18.221,7.206z"
-              />
-            </svg>
-          </div>
-          <div class="key arrowleft" aria-label="Left Arrow key">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              enable-background="new 0 0 32 32"
-              viewBox="0 0 32 32"
-              aria-label="Left Arrow"
-            >
-              <path
-                d="M7.701,14.276l9.586-9.585c0.879-0.878,2.317-0.878,3.195,0l0.801,0.8c0.878,0.877,0.878,2.316,0,3.194  L13.968,16l7.315,7.315c0.878,0.878,0.878,2.317,0,3.194l-0.801,0.8c-0.878,0.879-2.316,0.879-3.195,0l-9.586-9.587  C7.229,17.252,7.02,16.62,7.054,16C7.02,15.38,7.229,14.748,7.701,14.276z"
-              />
-            </svg>
-          </div>
-          <div class="key arrowdown" aria-label="Down Arrow key">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              enable-background="new 0 0 32 32"
-              viewBox="0 0 32 32"
-              aria-label="Down Arrow"
-            >
-              <path
-                d="M14.77,23.795L5.185,14.21c-0.879-0.879-0.879-2.317,0-3.195l0.8-0.801c0.877-0.878,2.316-0.878,3.194,0  l7.315,7.315l7.316-7.315c0.878-0.878,2.317-0.878,3.194,0l0.8,0.801c0.879,0.878,0.879,2.316,0,3.195l-9.587,9.585  c-0.471,0.472-1.104,0.682-1.723,0.647C15.875,24.477,15.243,24.267,14.77,23.795z"
-              />
-            </svg>
-          </div>
-          <div class="key arrowright" aria-label="Right Arrow key">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              enable-background="new 0 0 32 32"
-              viewBox="0 0 32 32"
-              aria-label="Right Arrow"
-            >
-              <path
-                d="M24.291,14.276L14.705,4.69c-0.878-0.878-2.317-0.878-3.195,0l-0.8,0.8c-0.878,0.877-0.878,2.316,0,3.194  L18.024,16l-7.315,7.315c-0.878,0.878-0.878,2.317,0,3.194l0.8,0.8c0.878,0.879,2.317,0.879,3.195,0l9.586-9.587  c0.472-0.471,0.682-1.103,0.647-1.723C24.973,15.38,24.763,14.748,24.291,14.276z"
-              />
-            </svg>
-          </div>
-        </section>
-
-        <!-- contains Numpad Keys -->
-        <section class="numpad region">
-          <div class="key numlock">NumLk</div>
-          <div class="key numpaddivide">/</div>
-          <div class="key numpadmultiply">&times;</div>
-          <div class="key numpadsubtract">&minus;</div>
-          <div class="key numpad7">7</div>
-          <div class="key numpad8">8</div>
-          <div class="key numpad9">9</div>
-          <div class="key numpadadd">&plus;</div>
-          <div class="key numpad4">4</div>
-          <div class="key numpad5">5</div>
-          <div class="key numpad6">6</div>
-          <div class="key numpad1">1</div>
-          <div class="key numpad2">2</div>
-          <div class="key numpad3">3</div>
-          <div class="key numpadenter">Enter</div>
-          <div class="key numpad0">0</div>
-          <div class="key numpaddecimal">&middot;</div>
-        </section>
+      <div class="hint" role="status" hidden>
+        <svg aria-hidden="true"><use href="#i-info" /></svg><span id="hint"></span>
       </div>
     </main>
-    <footer class="footer">
-      <p class="footer-text">
-        Copyright &copy; 2023 | Contact:
-        <a
-          class="link"
-          href="mailto:mostafaabbac@gmail.com"
-          aria-label="email address"
-          >mostafaabbac@gmail.com</a
+    <dialog aria-labelledby="helpTitle">
+      <div class="dialogHead">
+        <h2 id="helpTitle">
+          <span class="lang-zh">使用说明</span><span class="lang-tw">使用說明</span
+          ><span class="lang-en">Help</span>
+        </h2>
+        <button class="close" type="button" aria-label="关闭">
+          <svg aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <p>
+        <span class="lang-zh"
+          ><strong>选择配列</strong>　按实体键盘的键数选择配列。切换后保留已测记录，进度仅统计当前配列。</span
+        ><span class="lang-tw"
+          ><strong>選擇配列</strong>　依鍵數選擇配列。切換後保留紀錄，進度僅統計目前配列。</span
+        ><span class="lang-en"
+          ><strong>Layout</strong> Choose the number of keys on your keyboard. Switching layouts keeps your
+          results. Progress only counts keys in the current layout.</span
         >
-        |
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          x="0px"
-          y="0px"
-          width="20"
-          height="20"
-          viewBox="0 0 30 30"
-          aria-label="github icon"
-        >
-          <path
-            d="M15,3C8.373,3,3,8.373,3,15c0,5.623,3.872,10.328,9.092,11.63C12.036,26.468,12,26.28,12,26.047v-2.051 c-0.487,0-1.303,0-1.508,0c-0.821,0-1.551-0.353-1.905-1.009c-0.393-0.729-0.461-1.844-1.435-2.526 c-0.289-0.227-0.069-0.486,0.264-0.451c0.615,0.174,1.125,0.596,1.605,1.222c0.478,0.627,0.703,0.769,1.596,0.769 c0.433,0,1.081-0.025,1.691-0.121c0.328-0.833,0.895-1.6,1.588-1.962c-3.996-0.411-5.903-2.399-5.903-5.098 c0-1.162,0.495-2.286,1.336-3.233C9.053,10.647,8.706,8.73,9.435,8c1.798,0,2.885,1.166,3.146,1.481C13.477,9.174,14.461,9,15.495,9 c1.036,0,2.024,0.174,2.922,0.483C18.675,9.17,19.763,8,21.565,8c0.732,0.731,0.381,2.656,0.102,3.594 c0.836,0.945,1.328,2.066,1.328,3.226c0,2.697-1.904,4.684-5.894,5.097C18.199,20.49,19,22.1,19,23.313v2.734 c0,0.104-0.023,0.179-0.035,0.268C23.641,24.676,27,20.236,27,15C27,8.373,21.627,3,15,3z"
-          ></path>
-        </svg>
-        <a
-          class="link"
-          href="https://github.com/Mostafa-Abbasi/KeyboardTester"
-          target="_blank"
-          aria-label="github repository link"
-        >
-          <span>Repository</span>
-        </a>
       </p>
-    </footer>
+      <p>
+        <span class="lang-zh">
+          <strong>测试按键</strong
+          >　按下时键帽变红，松开后留下浅色标记。长按只计一次，重复按键和配列外的按键也计入总次数。 </span
+        ><span class="lang-tw"
+          ><strong>測試按鍵</strong
+          >　按住時鍵帽變紅，放開後留下淺色標記。長按只計一次，重複按鍵和配列外的按鍵也計入總次數。</span
+        ><span class="lang-en"
+          ><strong>Testing</strong> Held keys turn red. Released keys stay tinted. Holding counts once. Repeated
+          presses and keys outside the layout count toward the total.</span
+        >
+      </p>
+      <p>
+        <span class="lang-zh">
+          <strong>暂停检测</strong>　点击检测状态或长按 Esc 一秒即可暂停，暂停后可用 Tab 导航。点击键盘继续测试。 </span
+        ><span class="lang-tw"
+          ><strong>暫停檢測</strong>　點擊檢測狀態或長按 Esc 一秒即可暫停，再用 Tab 導覽。點擊鍵盤繼續測試。</span
+        ><span class="lang-en"
+          ><strong>Pause</strong> Click the status or hold Esc for one second to pause and use Tab to navigate.
+          Click the keyboard to resume.</span
+        >
+      </p>
+      <p>
+        <span class="lang-zh">
+          <strong>系统按键</strong>　浏览器可能无法识别 Fn 和部分系统快捷键。Win 键可能打开开始菜单，建议最后测试。 </span
+        ><span class="lang-tw"
+          ><strong>系統按鍵</strong>　瀏覽器可能無法識別 Fn 和部分系統快捷鍵。建議最後測試 Win 鍵。</span
+        ><span class="lang-en"
+          ><strong>System keys</strong> Browsers may miss Fn or system shortcuts. Test the Windows key last as it
+          can open the Start menu.</span
+        >
+      </p>
+      <p>
+        <span class="lang-zh"
+          ><strong>隐私</strong
+          >　仅在当前标签页保存已测键位、次数和显示偏好，不记录输入顺序，不上传测试数据。</span
+        ><span class="lang-tw"
+          ><strong>隱私</strong
+          >　僅在目前分頁儲存測試過的鍵位、次數與顯示偏好，不記錄輸入順序，不上傳測試資料。</span
+        ><span class="lang-en"
+          ><strong>Privacy</strong> This tab stores tested keys, counts and display settings locally. Input order
+          is never stored and test data is never uploaded.</span
+        >
+      </p>
+      <div class="dialogFooter">
+        <label id="lockOption" hidden
+          ><input type="checkbox" id="lock" /><span class="lang-zh">全屏时尝试拦截更多快捷键</span
+          ><span class="lang-tw">全螢幕時嘗試攔截更多快捷鍵</span
+          ><span class="lang-en">Capture more shortcuts in full screen</span></label
+        >
+        <button class="primary" type="button" id="confirm">
+          <span class="lang-zh">知道了</span><span class="lang-tw">知道了</span><span class="lang-en">Got it</span>
+        </button>
+      </div>
+    </dialog>
   </body>
 </html>

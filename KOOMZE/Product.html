@@ -10,15 +10,20 @@
     /* ========== Product Page — Layout ========== */
     .container { max-width:1400px; margin:0 auto; padding:30px 28px; padding-top: calc(30px + var(--topbar-h, 56px)); position:relative; z-index:1; }
     .product-toolbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:32px; }
-    .cats { display:flex; gap:10px; flex-wrap:wrap; }
-    .cat { padding:8px 20px; border:1px solid var(--border); border-radius:6px; cursor:pointer; font-weight:500; background:var(--card); color:var(--text2); transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1); font-size:0.9rem; }
-    .cat:hover:not(.active) { border-color:var(--theme); color:var(--theme); transform:translateY(-3px); box-shadow:0 6px 20px var(--theme-glow); }
-    .cat.active { background:var(--theme); color:#fff; border-color:var(--theme); box-shadow:0 4px 16px var(--theme-glow); }
+    .cats { display:flex; gap:clamp(15px, 2vw, 30px); flex-wrap:wrap; }
+    .cat {
+      display:inline-flex; align-items:center; gap:7px; padding:10px 0; border:none; background:none;
+      font:inherit; font-size:15px; font-weight:600; cursor:pointer; color:var(--text2); transition:color .2s;
+    }
+    .cat .site-icon { width:23px; height:23px; }
+    .cat:hover, .cat.active { color:#c52c32; }
+    .cat.active .site-icon { stroke-width:2.2; }
     .search { display:flex; border:1px solid var(--border); border-radius:6px; overflow:hidden; background:var(--card); transition:border-color 0.25s; }
     .search:focus-within { border-color:var(--theme); box-shadow:0 0 16px var(--theme-glow); }
     .search input { border:none; outline:none; padding:10px 18px; width:240px; background:transparent; color:var(--text); font-size:0.9rem; }
     .search input::placeholder { color:var(--text3); }
-    .search button { background:var(--theme); color:#fff; border:none; padding:0 22px; cursor:pointer; font-weight:600; transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1); font-size:0.9rem; }
+    .search button { display:inline-flex; align-items:center; gap:6px; background:var(--theme); color:#fff; border:none; padding:0 22px; cursor:pointer; font-weight:600; transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1); font-size:0.9rem; }
+    .search button .site-icon { width:18px; height:18px; }
     .search button:hover { background:var(--theme2); transform:scale(1.05); }
 
     /* ========== Product Page — Product Grid ========== */
@@ -44,14 +49,9 @@
     .driver-section { margin-bottom: 48px; }
     .driver-section-title {
       font-size: 1.5rem; font-weight: 700; color: var(--text);
-      margin-bottom: 20px; padding-bottom: 10px;
-      border-bottom: 2px solid var(--theme);
-      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
     }
-    .driver-section-title::before {
-      content: ''; display: inline-block; width: 6px; height: 24px;
-      background: var(--theme); border-radius: 3px;
-    }
+    .driver-section-title .site-icon { width:30px; height:30px; color:var(--theme); }
     .driver-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .driver {
       background: var(--card); border: 1px solid var(--border); padding: 20px 18px;
@@ -63,20 +63,13 @@
     .driver-actions { display: flex; gap: 10px; margin-top: auto; flex-wrap: wrap; }
     .dl-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 20px; background: var(--theme); color: #fff; border-radius: 6px;
+      padding: 10px 20px; background: transparent; color: var(--theme); border-radius: 6px;
       text-decoration: none; font-weight: 600; transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
-      font-size: 0.85rem; box-shadow: 0 4px 14px var(--shadow); border: none; cursor: pointer;
+      font-size: 0.85rem; border: 1px solid var(--theme); cursor: pointer;
       white-space: nowrap;
     }
-    .dl-btn:hover { background: var(--theme2); box-shadow: 0 6px 22px var(--theme-glow); transform: translateY(-3px) scale(1.03); }
-    .dl-btn.web-btn {
-      background: transparent; color: var(--theme); border: 1px solid var(--theme);
-      box-shadow: none;
-    }
-    .dl-btn.web-btn:hover { background: var(--theme); color: #fff; box-shadow: 0 6px 22px var(--theme-glow); }
-    .dl-btn img { width: 16px; height: 16px; object-fit: contain; }
-    .dl-btn:not(.web-btn) img { filter: brightness(0) invert(1); }
-    .dl-btn.web-btn img { filter: none; }
+    .dl-btn:hover { background: var(--theme); color: #fff; box-shadow: 0 6px 22px var(--theme-glow); transform: translateY(-3px) scale(1.03); }
+    .dl-btn .site-icon { width:18px; height:18px; }
     .driver-empty {
       text-align: center; padding: 60px 20px; color: var(--text2); grid-column: 1 / -1;
     }
@@ -102,14 +95,16 @@
 
 <!-- 页面加载动画 -->
 <div class="page-loader" id="pageLoader">
-  <div class="spinner"></div>
+  <svg class="loading-stack" viewBox="0 0 48 48" aria-hidden="true">
+    <path d="m5 28 19 10 19-10"/><path d="m5 21 19 10 19-10"/><path d="m5 14 19-10 19 10-19 10Z"/>
+  </svg>
   <div class="loader-text"><span class="lang-zh">加载中...</span><span class="lang-tw">載入中...</span><span class="lang-en">Loading...</span></div>
 </div>
 
 <div class="top-bar scrolled" id="topBar">
   <a href="Main.html" class="logo-link"><img class="logo-img" src="Pictures/components/KOOMZE.png" alt="KOOMZE"></a>
   <div class="nav-links">
-    <a href="Main.html" class="nav-link"><img class="nav-icon" src="Pictures/components/主页.svg" alt=""><span class="lang-zh">主页</span><span class="lang-tw">首頁</span><span class="lang-en">Home</span></a>
+    <a href="Main.html" class="nav-link"><i data-icon="home"></i><span class="lang-zh">主页</span><span class="lang-tw">首頁</span><span class="lang-en">Home</span></a>
     <div class="dropdown">
       <a href="Product.html?category=keyboard" class="dropdown-toggle"><span class="lang-zh">键盘</span><span class="lang-tw">鍵盤</span><span class="lang-en">Keyboards</span></a>
       <div class="dropdown-menu" data-category="keyboard"></div>
@@ -130,8 +125,8 @@
       <a href="Product.html?category=camera" class="dropdown-toggle"><span class="lang-zh">相机</span><span class="lang-tw">相機</span><span class="lang-en">Camera</span></a>
       <div class="dropdown-menu" data-category="camera"></div>
     </div>
-    <a href="Product.html?view=driver" class="nav-link" id="driverNav"><img class="nav-icon" src="Pictures/components/驱动.svg" alt=""><span class="lang-zh">驱动支持</span><span class="lang-tw">驅動支援</span><span class="lang-en">Drivers</span></a>
-    <a href="KeyboardTester-main/index.html" class="nav-link"><span class="lang-zh">⌨ 键盘测试</span><span class="lang-tw">⌨ 鍵盤測試</span><span class="lang-en">⌨ Keyboard Test</span></a>
+    <a href="Product.html?view=driver" class="nav-link" id="driverNav"><i class="site-icon icon-driver" aria-hidden="true"></i><span class="lang-zh">驱动支持</span><span class="lang-tw">驅動支援</span><span class="lang-en">Drivers</span></a>
+    <a href="KeyboardTester-main/index.html" class="nav-link"><i data-icon="test"></i><span class="lang-zh">键盘测试</span><span class="lang-tw">鍵盤測試</span><span class="lang-en">Keyboard Test</span></a>
   </div>
   <div class="top-right">
     <label class="lang-switch" title="切换语言">
@@ -149,10 +144,8 @@
     <div class="product-toolbar">
       <div class="cats" id="catsContainer"></div>
       <div class="search">
-        <input type="text" id="searchInput" class="lang-zh" placeholder="搜索产品型号 / 关键词">
-        <input type="text" id="searchInputTw" class="lang-tw" placeholder="搜尋產品型號 / 關鍵詞" style="display:none;">
-        <input type="text" id="searchInputEn" class="lang-en" placeholder="Search model..." style="display:none;">
-        <button id="searchBtn"><img class="nav-icon" src="Pictures/components/搜索.svg" alt="" style="width:16px;height:16px;filter:brightness(0)invert(1);"><span class="lang-zh">搜索</span><span class="lang-tw">搜尋</span><span class="lang-en">Search</span></button>
+        <input type="search" id="searchInput" placeholder="搜索产品型号 / 关键词">
+        <button id="searchBtn"><i data-icon="search"></i><span class="lang-zh">搜索</span><span class="lang-tw">搜尋</span><span class="lang-en">Search</span></button>
       </div>
     </div>
     <div class="product-list" id="productList"></div>
@@ -284,9 +277,9 @@
     if (!container) return;
     const typeOrder = ['键盘', '鼠标', '耳机'];
     const typeLabels = {
-      '键盘': { zh: '<img src="Pictures/components/键盘.svg" alt="" style="width:24px;height:24px;vertical-align:middle;margin-right:6px;">键盘驱动', tw: '<img src="Pictures/components/键盘.svg" alt="" style="width:24px;height:24px;vertical-align:middle;margin-right:6px;">鍵盤驅動', en: '<img src="Pictures/components/键盘.svg" alt="" style="width:24px;height:24px;vertical-align:middle;margin-right:6px;">Keyboard Drivers' },
-      '鼠标': { zh: '<img src="Pictures/components/鼠标滚轮.svg" alt="" style="width:24px;height:24px;vertical-align:middle;margin-right:6px;">鼠标驱动', tw: '<img src="Pictures/components/鼠标滚轮.svg" alt="" style="width:24px;height:24px;vertical-align:middle;margin-right:6px;">滑鼠驅動', en: '<img src="Pictures/components/鼠标滚轮.svg" alt="" style="width:24px;height:24px;vertical-align:middle;margin-right:6px;">Mouse Drivers' },
-      '耳机': { zh: '<img src="Pictures/components/耳机.svg" alt="" style="width:24px;height:24px;vertical-align:middle;margin-right:6px;">耳机驱动', tw: '<img src="Pictures/components/耳机.svg" alt="" style="width:24px;height:24px;vertical-align:middle;margin-right:6px;">耳機驅動', en: '<img src="Pictures/components/耳机.svg" alt="" style="width:24px;height:24px;vertical-align:middle;margin-right:6px;">Headset Drivers' }
+      '键盘': { icon:'keyboard', zh:'键盘驱动', tw:'鍵盤驅動', en:'Keyboard Drivers' },
+      '鼠标': { icon:'mouse', zh:'鼠标驱动', tw:'滑鼠驅動', en:'Mouse Drivers' },
+      '耳机': { icon:'earphone', zh:'耳机驱动', tw:'耳機驅動', en:'Headset Drivers' }
     };
     const groups = {};
     typeOrder.forEach(t => { groups[t] = []; });
@@ -297,22 +290,22 @@
       if (groups[t]) groups[t].push(d); else groups[t] = [d];
     });
 
-    const dlIcon = '<img class="nav-icon" src="Pictures/components/下载.svg" alt="">';
-    const webIcon = '<img class="nav-icon" src="Pictures/components/查看.svg" alt="">';
+    const dlIcon = siteIcon('download');
+    const webIcon = siteIcon('browser');
     const langKey = currentLang === 'zh-TW' ? 'tw' : (currentLang === 'en' ? 'en' : 'zh');
 
     let html = '';
     typeOrder.forEach(type => {
       const items = groups[type] || [];
       if (items.length === 0) return;
-      const label = (typeLabels[type] && typeLabels[type][langKey]) || type;
-      html += '<div class="driver-section"><div class="driver-section-title">' + label + '</div><div class="driver-grid">';
+      const label = siteIcon(typeLabels[type].icon) + typeLabels[type][langKey];
+      html += '<div class="driver-section"><h2 class="driver-section-title">' + label + '</h2><div class="driver-grid">';
       items.forEach(d => {
         const name = escapeHTML(getDriverName(d)), availability = getDriverAvailability(d);
         const webLink = escapeHTML(safeWebURL(d.webDriverLink)), fileLink = escapeHTML(safeWebURL(d.file));
-        const clientButton = availability.hasClient ? '<a href="' + fileLink + '" class="dl-btn" download>' + dlIcon + ' <span class="lang-zh">立即下载</span><span class="lang-tw">立即下載</span><span class="lang-en">Download</span></a>' : '';
         const webButton = availability.hasWeb ? '<a href="' + webLink + '" class="dl-btn web-btn" target="_blank" rel="noopener">' + webIcon + ' <span class="lang-zh">网页版驱动</span><span class="lang-tw">網頁版驅動</span><span class="lang-en">Web Driver</span></a>' : '';
-        html += '<div class="driver"><div class="driver-name">' + name + '</div><div class="driver-actions">' + clientButton + webButton + '</div></div>';
+        const clientButton = availability.hasClient ? '<a href="' + fileLink + '" class="dl-btn" download>' + dlIcon + ' <span class="lang-zh">下载</span><span class="lang-tw">下載</span><span class="lang-en">Download</span></a>' : '';
+        html += '<div class="driver"><div class="driver-name">' + name + '</div><div class="driver-actions">' + webButton + clientButton + '</div></div>';
       });
       html += '</div></div>';
     });
@@ -335,12 +328,29 @@
   function setupCategories() {
     const catsContainer = document.getElementById('catsContainer');
     catsContainer.innerHTML = CATEGORY_META.map(cat =>
-      '<div class="cat ' + (currentCategory===cat.key?'active':'') + '" data-cat="' + cat.key + '"><span class="lang-zh">' + cat.name_zh + '</span><span class="lang-tw">' + cat.name_tw + '</span><span class="lang-en">' + cat.name_en + '</span></div>'
+      '<button type="button" class="cat" data-cat="' + cat.key + '">' + siteIcon(cat.key) +
+      '<span class="lang-zh">' + cat.name_zh + '</span><span class="lang-tw">' + cat.name_tw +
+      '</span><span class="lang-en">' + cat.name_en + '</span></button>'
     ).join('');
-    document.querySelectorAll('.cat').forEach(el => el.addEventListener('click', async () => {
-      document.querySelectorAll('.cat').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
+    const buttons = catsContainer.querySelectorAll('.cat');
+    function markCategory() {
+      buttons.forEach(button => {
+        const selected = button.dataset.cat === currentCategory;
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
+      document.querySelectorAll('.dropdown-menu[data-category]').forEach(menu => {
+        const selected = currentView === 'product' && menu.dataset.category === currentCategory;
+        const link = menu.previousElementSibling;
+        link.classList.toggle('active', selected);
+        if (selected) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    markCategory();
+    buttons.forEach(el => el.addEventListener('click', async () => {
       currentCategory = el.dataset.cat;
+      markCategory();
       const url = new URL(window.location);
       if (currentCategory === 'all') { url.searchParams.delete('category'); }
       else { url.searchParams.set('category', currentCategory); }
@@ -358,14 +368,18 @@
     document.getElementById('driverPage').style.display = view === 'driver' ? 'block' : 'none';
     const driverNav = document.getElementById('driverNav');
     if (view === 'product') { if(driverNav) driverNav.classList.remove('active'); renderProducts(); }
-    else { if(driverNav) driverNav.classList.add('active'); renderDrivers(); }
+    else { driverNav.classList.add('active'); driverNav.setAttribute('aria-current', 'page'); renderDrivers(); }
+  }
+
+  function updateSearchLabel() {
+    const field = document.getElementById('searchInput');
+    field.placeholder = { 'zh-CN': '搜索产品型号 / 关键词', 'zh-TW': '搜尋產品型號 / 關鍵詞', en: 'Search model...' }[currentLang];
+    field.setAttribute('aria-label', field.placeholder);
   }
 
   async function refreshUI() {
+    updateSearchLabel();
     await initProducts(currentCategory !== 'all' ? currentCategory : null);
-    document.getElementById('searchInput').style.display = currentLang==='zh-CN'?'block':'none';
-    document.getElementById('searchInputTw').style.display = currentLang==='zh-TW'?'block':'none';
-    document.getElementById('searchInputEn').style.display = currentLang==='en'?'block':'none';
     if (currentView === 'product') { renderProducts(); setupCategories(); } else renderDrivers();
   }
 
@@ -398,18 +412,16 @@
     initDynamicNav(products);
     initFooterSocial();
 
-    // 绑定搜索事件
-    document.getElementById('searchBtn').addEventListener('click', () => {
-      let input = document.getElementById(currentLang==='zh-CN'?'searchInput':currentLang==='zh-TW'?'searchInputTw':'searchInputEn');
-      searchKeyword = input ? input.value.trim() : '';
+    updateSearchLabel();
+    const input = document.getElementById('searchInput');
+    function searchProducts() {
+      searchKeyword = input.value.trim();
       if (currentView === 'product') renderProducts();
-    });
-    ['searchInput','searchInputTw','searchInputEn'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener('input', e => { searchKeyword = e.target.value.trim(); if(currentView==='product') renderProducts(); });
-        el.addEventListener('keypress', e => { if(e.key==='Enter'){ searchKeyword = e.target.value.trim(); if(currentView==='product') renderProducts(); } });
-      }
+    }
+    document.getElementById('searchBtn').addEventListener('click', searchProducts);
+    input.addEventListener('input', searchProducts);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.isComposing) searchProducts();
     });
 
     // 🔥 内容加载完毕，隐藏加载动画

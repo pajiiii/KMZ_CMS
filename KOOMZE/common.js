@@ -60,6 +60,52 @@ function safeWebURL(value) {
     } catch (_) { return ''; }
 }
 
+// 图标只使用站内固定路径，外轮廓与可动部件分开绘制。
+const siteIcons = {
+    home: ['M2 11 12 3l10 8M5 9v11h14V9', 'M10 20v-7h4v7'],
+    test: ['M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4', 'm7 12 3 3 7-7'],
+    chevron: ['M6 9l6 6 6-6'],
+    all: ['M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z', 'M14 14h7v7h-7z'],
+    keyboard: ['M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z','M6 9h.5M10 9h.5M14 9h.5M18 9h.5M6 12h.5M10 12h.5M14 12h.5M18 12h.5M8 15h8'],
+    mouse: ['M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0Z','M12 6v4'],
+    earphone: ['M3 15v-3a9 9 0 0 1 18 0v3','M3 13h4v7H5a2 2 0 0 1-2-2ZM21 13h-4v7h2a2 2 0 0 0 2-2Z'],
+    speaker: ['M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM11 6h2','M16 14a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z'],
+    camera: ['M4 4.5h16a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 17V7A2.5 2.5 0 0 1 4 4.5ZM5 8h2.5','M18.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0Z'],
+    accessory: ['M5 9h14v2a7 7 0 0 1-14 0ZM12 18v4','M9 9V3m6 6V3'],
+    search: ['M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Z','m15 15 6 6'],
+    download: ['M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4','M12 3v12m-5-5 5 5 5-5'],
+    browser: ['M13 4H3v17h17V11','M10 14 21 3m-7 0h7v7'],
+    details: ['M3 4h13l5 5v11H3Z','M8 10h5m-5 4h8'],
+    back: ['M21 12H3m7-7-7 7 7 7'],
+    forward: ['M3 12h18m-7-7 7 7-7 7'],
+    bag: ['M5 8h14l2 13H3Z','M8 10V7a4 4 0 1 1 8 0v3'],
+    check: ['M4 12l5 5L20 6'],
+    document: ['M5 2h10l5 5v15H5ZM14 2v6h6','M9 12h7m-7 4h5'],
+    book: ['M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14','M5 9h3m8 0h3'],
+    services: ['M4 4h16v12H4Zm4 16h8m-4-4v4','m9 10 2 2 4-4'],
+    copyright: ['M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z','M15 8.6a4.5 4.5 0 1 0 0 6.8'],
+    rules: ['M8 5H4v16h16V5h-4M8 3h8v4H8Z','m8 14 2.5 2.5 5-5'],
+    privacy: ['M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z','m8 12 3 3 5-6'],
+    warning: ['M12 3 2 20h20Z','M12 9v4m0 3v.3'],
+    law: ['M12 3v17m-5 1h10M3 7l18-2','M5 7l-4 8q4 4 8 0Zm14-2-4 8q4 4 8 0Z'],
+    archive: ['M3 3h18v5H3Zm2 5v13h14V8','M9 12h6']
+};
+
+function siteIcon(name) {
+    const [outline, detail] = siteIcons[name];
+    return `<svg class="site-icon icon-${name}" viewBox="0 0 24 24" aria-hidden="true">
+        <path pathLength="1" d="${outline}"/>
+        ${detail ? '<path class="part" pathLength="1" d="' + detail + '"/>' : ''}
+    </svg>`;
+}
+
+document.querySelectorAll('[data-icon]').forEach(slot => {
+    slot.outerHTML = siteIcon(slot.dataset.icon);
+});
+document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+    toggle.insertAdjacentHTML('beforeend', siteIcon('chevron'));
+});
+
 let currentLang = 'zh-CN';
 
 /**
@@ -97,7 +143,7 @@ function initDropdown() {
         const toggle = dropdown.querySelector('.dropdown-toggle');
         if (toggle) {
             toggle.addEventListener('click', function (e) {
-                if (window.innerWidth <= 768) {
+                if (window.innerWidth <= 768 && getComputedStyle(menu).display !== 'none') {
                     e.preventDefault();
                     menu.classList.contains('show') ? hide(0) : show();
                 }
@@ -110,6 +156,39 @@ function initDropdown() {
     });
 }
 
+// Wait for the page cover to lift so the sweep remains visible on every page.
+function initNavMotion() {
+    const bar = document.getElementById('topBar');
+    if (!bar) return;
+    function arrive() {
+        bar.classList.add('nav-arrival');
+    }
+    bar.addEventListener('animationend', event => {
+        if (event.animationName === 'navSweep') bar.classList.remove('nav-arrival');
+    });
+    const cover = document.getElementById('pageLoader');
+    if (cover && !cover.classList.contains('hidden')) {
+        const observer = new MutationObserver(() => {
+            if (!cover.classList.contains('hidden')) return;
+            observer.disconnect();
+            arrive();
+        });
+        observer.observe(cover, { attributes: true, attributeFilter: ['class'] });
+    } else arrive();
+
+    let below = window.scrollY > 24;
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 24) below = true;
+        else if (below && window.scrollY <= 1) {
+            below = false;
+            arrive();
+        }
+    }, { passive: true });
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) arrive();
+    });
+}
+
 /**
  * Restore saved language, bind the #langSelect change event,
  * and invoke the per-page `onLangChanged` callback.
@@ -117,7 +196,9 @@ function initDropdown() {
  */
 function initCommon(onLangChanged) {
     /* restore saved language */
-    var saved = localStorage.getItem('koomze_lang');
+    initNavMotion();
+    let saved;
+    try { saved = localStorage.getItem('koomze_lang'); } catch {}
     if (saved && ['zh-CN', 'zh-TW', 'en'].indexOf(saved) !== -1) {
         currentLang = saved;
     }
@@ -132,7 +213,7 @@ function initCommon(onLangChanged) {
         sel.value = currentLang;
         sel.addEventListener('change', function () {
             currentLang = sel.value;
-            localStorage.setItem('koomze_lang', currentLang);
+            try { localStorage.setItem('koomze_lang', currentLang); } catch {}
             document.documentElement.lang = currentLang;
             if (typeof onLangChanged === 'function') onLangChanged(currentLang);
         });
@@ -151,12 +232,12 @@ function initCommon(onLangChanged) {
 let _cachedProducts = null;
 let _productsRequest = null;
 let productCatalogLoadFailed = false;
-async function fetchProducts() {
+async function fetchProducts(signal) {
     if (_cachedProducts !== null) return _cachedProducts;
     if (_productsRequest) return _productsRequest;
     _productsRequest = (async () => {
         try {
-            const res = await fetch('/api/content/product');
+            const res = await fetch('/api/content/product', { signal });
             if (!res.ok) throw new Error('HTTP ' + res.status);
             const data = await res.json();
             if (!Array.isArray(data)) throw new Error('产品数据格式错误');
@@ -195,12 +276,15 @@ async function initDynamicNav(products) {
         });
     }
 
+    // Resolve links from the home page, including when the tester is in a subdirectory.
+    const home = document.querySelector('.top-bar .logo-link').href;
+    const detail = new URL('product-detail.html', home);
     Object.keys(groups).forEach(cat => {
         const menu = document.querySelector('.dropdown-menu[data-category="' + cat + '"]');
         if (!menu) return;
         const items = groups[cat];
         menu.innerHTML = items.length ? items.map(p =>
-            '<a class="dropdown-item" href="product-detail.html?id=' + encodeURIComponent(p.productId) + '">' + escapeHTML(p.name) + '</a>'
+            '<a class="dropdown-item" href="' + escapeHTML(detail.href) + '?id=' + encodeURIComponent(p.productId) + '">' + escapeHTML(p.name) + '</a>'
         ).join('') : '<div class="dropdown-item" role="status">' + contentStateHTML(productCatalogLoadFailed) + '</div>';
     });
 }
@@ -222,7 +306,7 @@ async function initFooterSocial() {
                 '<span class="social-name">' + escapeHTML(item.name) + '</span>' +
                 '<span class="social-qr"><img src="' + escapeHTML(item.qrImage) + '" alt="' + escapeHTML(item.name) + ' 二维码"></span>' +
                 '</span>'
-            ).join('<span class="social-sep">|</span>');
+            ).join('');
             return;
         }
     } catch(e) { el.innerHTML = contentStateHTML(true); return; }

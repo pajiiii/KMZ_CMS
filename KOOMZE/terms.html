@@ -19,14 +19,14 @@
         /* ========== Terms Page — Header ========== */
         .terms-header {
             text-align: center;
-            padding: 40px 0 30px;
-            border-bottom: 1px solid var(--border);
+            padding: 28px 0 0;
             margin-bottom: 36px;
         }
         .terms-header h1 {
             font-size: clamp(1.6rem, 2.5vw, 2.2rem);
             font-weight: 700;
             color: var(--text);
+            display:flex; align-items:center; justify-content:center; gap:12px;
             letter-spacing: 0.8px;
             margin-bottom: 8px;
         }
@@ -38,10 +38,7 @@
 
         /* ========== Terms Page — Preamble ========== */
         .terms-preamble {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            padding: 24px 28px;
+            padding: 0;
             margin-bottom: 32px;
             color: var(--text2);
             font-size: 0.92rem;
@@ -60,22 +57,13 @@
             font-weight: 700;
             color: var(--text);
             margin-bottom: 14px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid var(--border);
             letter-spacing: 0.4px;
             display: flex;
             align-items: center;
             gap: 10px;
         }
-        .terms-section h2::before {
-            content: '';
-            display: inline-block;
-            width: 4px;
-            height: 20px;
-            background: var(--theme);
-            border-radius: 2px;
-            flex-shrink: 0;
-        }
+        .terms-header .site-icon { width:1.14em; height:1.14em; color:var(--theme); }
+        .terms-section .site-icon { width:25px; height:25px; color:var(--theme); }
         .terms-section p {
             font-size: 0.9rem;
             color: var(--text2);
@@ -92,28 +80,20 @@
             margin: 8px 0 14px;
         }
         .terms-section ul li {
-            position: relative;
-            padding-left: 20px;
+            padding-left: 0;
             font-size: 0.9rem;
             color: var(--text2);
             line-height: 1.9;
             margin-bottom: 4px;
         }
-        .terms-section ul li::before {
-            content: '—';
-            position: absolute;
-            left: 0;
-            color: var(--theme);
-            font-weight: 600;
-        }
+        .terms-highlight ul { list-style:lower-alpha; padding-left:1.4em; }
+        .terms-highlight li::marker { color:var(--text2); font-weight:600; }
 
         /* ========== Terms Page — Highlight Box ========== */
         .terms-highlight {
             background: var(--card);
-            border-left: 3px solid var(--theme);
             padding: 16px 22px;
             margin: 14px 0;
-            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
             font-size: 0.9rem;
             color: var(--text2);
             line-height: 1.8;
@@ -122,16 +102,6 @@
         /* ========== Terms Page — Entry Animations ========== */
         .terms-header { animation: fadeInUp 0.5s ease both; }
         .terms-preamble { animation: fadeInUp 0.5s ease both; animation-delay: 0.08s; }
-        .terms-section { animation: fadeInUp 0.5s ease both; }
-        .terms-section:nth-child(3) { animation-delay: 0.1s; }
-        .terms-section:nth-child(4) { animation-delay: 0.15s; }
-        .terms-section:nth-child(5) { animation-delay: 0.2s; }
-        .terms-section:nth-child(6) { animation-delay: 0.25s; }
-        .terms-section:nth-child(7) { animation-delay: 0.3s; }
-        .terms-section:nth-child(8) { animation-delay: 0.35s; }
-        .terms-section:nth-child(9) { animation-delay: 0.4s; }
-        .terms-section:nth-child(10) { animation-delay: 0.45s; }
-
         /* ========== Terms Page — Responsive ========== */
         @media (max-width: 768px) {
             .terms-container { padding: calc(30px + var(--topbar-h, 48px)) 16px 40px; }
@@ -149,7 +119,7 @@
         <img class="logo-img" src="Pictures/components/KOOMZE.png" alt="KOOMZE">
     </a>
     <div class="nav-links">
-        <a href="Main.html" class="nav-link"><img class="nav-icon" src="Pictures/components/主页.svg" alt=""><span class="lang-zh">主页</span><span class="lang-tw">首頁</span><span class="lang-en">Home</span></a>
+        <a href="Main.html" class="nav-link"><i data-icon="home"></i><span class="lang-zh">主页</span><span class="lang-tw">首頁</span><span class="lang-en">Home</span></a>
         <div class="dropdown">
             <a href="Product.html?category=keyboard" class="dropdown-toggle"><span class="lang-zh">键盘</span><span class="lang-tw">鍵盤</span><span class="lang-en">Keyboards</span></a>
             <div class="dropdown-menu" data-category="keyboard"></div>
@@ -170,8 +140,8 @@
             <a href="Product.html?category=camera" class="dropdown-toggle"><span class="lang-zh">相机</span><span class="lang-tw">相機</span><span class="lang-en">Camera</span></a>
             <div class="dropdown-menu" data-category="camera"></div>
         </div>
-        <a href="Product.html?view=driver" class="nav-link"><img class="nav-icon" src="Pictures/components/驱动.svg" alt=""><span class="lang-zh">驱动支持</span><span class="lang-tw">驅動支援</span><span class="lang-en">Drivers</span></a>
-        <a href="KeyboardTester-main/index.html" class="nav-link"><img class="nav-icon" src="Pictures/components/键盘.svg" alt=""><span class="lang-zh">键盘测试</span><span class="lang-tw">鍵盤測試</span><span class="lang-en">Keyboard Test</span></a>
+        <a href="Product.html?view=driver" class="nav-link"><i class="site-icon icon-driver" aria-hidden="true"></i><span class="lang-zh">驱动支持</span><span class="lang-tw">驅動支援</span><span class="lang-en">Drivers</span></a>
+        <a href="KeyboardTester-main/index.html" class="nav-link"><i data-icon="test"></i><span class="lang-zh">键盘测试</span><span class="lang-tw">鍵盤測試</span><span class="lang-en">Keyboard Test</span></a>
     </div>
     <div class="top-right">
         <label class="lang-switch" title="切换语言">
@@ -189,7 +159,7 @@
 <div class="terms-container">
 
     <div class="terms-header">
-        <h1><span class="lang-zh">使用协议</span><span class="lang-tw">使用協議</span><span class="lang-en">Terms of Service</span></h1>
+        <h1><i data-icon="document"></i><span class="lang-zh">使用协议</span><span class="lang-tw">使用協議</span><span class="lang-en">Terms of Service</span></h1>
         <p class="terms-subtitle">
             <span class="lang-zh">最后更新日期：2026年7月</span>
             <span class="lang-tw">最後更新日期：2026年7月</span>
@@ -208,6 +178,7 @@
     <!-- 一、总则 -->
     <div class="terms-section">
         <h2>
+            <i data-icon="book"></i>
             <span class="lang-zh">一、总则</span>
             <span class="lang-tw">一、總則</span>
             <span class="lang-en">I. General Provisions</span>
@@ -232,6 +203,7 @@
     <!-- 二、服务内容 -->
     <div class="terms-section">
         <h2>
+            <i data-icon="services"></i>
             <span class="lang-zh">二、服务内容</span>
             <span class="lang-tw">二、服務內容</span>
             <span class="lang-en">II. Service Content</span>
@@ -256,6 +228,7 @@
     <!-- 三、知识产权 -->
     <div class="terms-section">
         <h2>
+            <i data-icon="copyright"></i>
             <span class="lang-zh">三、知识产权</span>
             <span class="lang-tw">三、知識產權</span>
             <span class="lang-en">III. Intellectual Property Rights</span>
@@ -293,6 +266,7 @@
     <!-- 四、使用规则 -->
     <div class="terms-section">
         <h2>
+            <i data-icon="rules"></i>
             <span class="lang-zh">四、使用规则</span>
             <span class="lang-tw">四、使用規則</span>
             <span class="lang-en">IV. Usage Rules</span>
@@ -339,6 +313,7 @@
     <!-- 五、隐私保护 -->
     <div class="terms-section">
         <h2>
+            <i data-icon="privacy"></i>
             <span class="lang-zh">五、隐私保护</span>
             <span class="lang-tw">五、隱私保護</span>
             <span class="lang-en">V. Privacy Protection</span>
@@ -375,6 +350,7 @@
     <!-- 六、免责声明 -->
     <div class="terms-section">
         <h2>
+            <i data-icon="warning"></i>
             <span class="lang-zh">六、免责声明</span>
             <span class="lang-tw">六、免責聲明</span>
             <span class="lang-en">VI. Disclaimer</span>
@@ -415,6 +391,7 @@
     <!-- 七、法律适用与争议解决 -->
     <div class="terms-section">
         <h2>
+            <i data-icon="law"></i>
             <span class="lang-zh">七、法律适用与争议解决</span>
             <span class="lang-tw">七、法律適用與爭議解決</span>
             <span class="lang-en">VII. Governing Law and Dispute Resolution</span>
@@ -434,6 +411,7 @@
     <!-- 八、其他 -->
     <div class="terms-section">
         <h2>
+            <i data-icon="archive"></i>
             <span class="lang-zh">八、其他</span>
             <span class="lang-tw">八、其他</span>
             <span class="lang-en">VIII. Miscellaneous</span>
@@ -470,6 +448,18 @@
 <script>
     (function() {
         initCommon();
+
+        // 章节进入视口时只描绘一次，阅读和回滚时不重复播放。
+        if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const observer = new IntersectionObserver(entries => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    entry.target.parentElement.classList.add('in-view');
+                    observer.unobserve(entry.target);
+                }
+            });
+            document.querySelectorAll('.terms-section h2').forEach(heading => observer.observe(heading));
+        }
 
         // 初始化动态导航下拉菜单
         initDynamicNav();

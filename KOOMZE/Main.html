@@ -45,28 +45,47 @@
             font-weight: 500; letter-spacing: 0.3px; font-size: 0.85rem;
             transition: opacity 0.25s ease, transform 0.25s ease;
         }
-        .carousel-btn img { width: 18px; height: 18px; object-fit: contain; filter: brightness(0) invert(1); }
         .carousel-btn:hover { opacity: 0.85; transform: translateY(-1px); }
         .carousel-desc { font-size: 1.5rem; color: rgba(255,255,255,0.75); margin-bottom: 10px; font-weight: 400; }
-        .carousel-indicators { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
         .carousel-arrow {
             position: absolute; top: 50%; transform: translateY(-50%);
-            width: 40px; height: 40px; border: none; border-radius: 50%;
+            width: 40px; height: 40px; border: none; color: white;
             background: transparent; cursor: pointer;
             display: flex; align-items: center; justify-content: center;
             transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), opacity 0.25s ease;
             z-index: 2; opacity: 0.7;
         }
-        .carousel-arrow img { width: 36px; height: 36px; object-fit: contain; filter: brightness(0) invert(1) drop-shadow(0 1px 3px rgba(0,0,0,0.4)); }
-        .carousel-arrow:hover { opacity: 1; transform: translateY(-50%) scale(1.15); }
+        .carousel-arrow .site-icon, .mini-carousel-arrow .site-icon {
+            width: 30px; height: 30px; filter: drop-shadow(0 1px 3px #0008);
+        }
+        .carousel-arrow:hover, .mini-carousel-arrow:hover { opacity: 1; }
+        .carousel-arrow--prev:hover, .mini-carousel-arrow--prev:hover { transform: translate(-4px,-50%); }
+        .carousel-arrow--next:hover, .mini-carousel-arrow--next:hover { transform: translate(4px,-50%); }
         .carousel-arrow--prev { left: 12px; }
         .carousel-arrow--next { right: 12px; }
-        .carousel-indicator {
-            width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--border2);
-            background: rgba(0,0,0,0.08); cursor: pointer;
-            transition: transform 0.25s ease, background 0.25s ease;
+        /* 实物预览与自动播放进度 */
+        .carousel-indicators, .mini-carousel-indicators {
+            position: relative; display: flex; justify-content: safe center; gap: 12px;
+            max-width: 90vw; margin: 18px auto 0; overflow-x: auto; padding: 4px;
         }
-        .carousel-indicator.active { background: var(--text); transform: scale(1.15); }
+        .carousel-indicators:empty, .mini-carousel-indicators:empty { display: none; }
+        .slide-preview {
+            position: relative; display: block; width: 84px; height: 52px; flex: none;
+            border: 0; padding: 5px; background: transparent; cursor: pointer;
+        }
+        .slide-preview img {
+            display: block; width: 100%; height: 100%; object-fit: cover;
+            opacity: .63; transition: opacity .25s, transform .25s;
+        }
+        .mini-carousel-indicator img { object-fit: contain; }
+        .slide-preview:is(:hover, :focus-visible, [aria-current]) img { opacity: 1; }
+        .slide-preview svg { position: absolute; inset: 0; width: 100%; fill: none; pointer-events: none; }
+        .slide-preview[aria-current] svg { background: var(--theme-glow); }
+        .slide-preview[aria-current] img { position: relative; z-index: 1; }
+        .slide-preview[aria-current] path { stroke: var(--theme); stroke-width: 2.5; stroke-dasharray: 1; }
+        @media (prefers-reduced-motion: no-preference) {
+            .slide-preview:not([aria-current]):hover img { transform: translateY(-2px); }
+        }
 
         /* ========== Main Page — Feature Cards ========== */
         .feature-section {
@@ -109,12 +128,10 @@
             font-size: 0.85rem; letter-spacing: 0.4px; text-decoration: none; pointer-events: auto;
             transition: opacity 0.25s ease, transform 0.25s ease;
         }
-        .feature-card-btn img { width: 17px; height: 17px; object-fit: contain; filter: brightness(0) invert(1); }
         .feature-card-btn:hover { opacity: 0.85; transform: translateY(-1px); }
         .feature-card:not([data-image-state="loaded"]) :is(.feature-title, .feature-card-btn) {
             color: var(--text); text-shadow: none;
         }
-        .feature-card:not([data-image-state="loaded"]) .feature-card-btn img { filter: none; }
         .feature-card-image-status {
             display: none; position: absolute; top: 50%; transform: translateY(-50%);
             color: var(--text2); font-size: 0.875rem;
@@ -197,46 +214,19 @@
             pointer-events: auto;
             transition: opacity 0.25s ease, transform 0.25s ease;
         }
-        .mini-card-btn img {
-            width: 17px; height: 17px; object-fit: contain;
-            filter: brightness(0) invert(1);
-        }
         .mini-card-btn:hover { opacity: 0.85; transform: translateY(-1px); }
 
         /* 小型轮播箭头 */
         .mini-carousel-arrow {
             position: absolute; top: 50%; transform: translateY(-50%);
-            width: 36px; height: 36px; border: none; border-radius: 50%;
-            background: rgba(255,255,255,0.15); cursor: pointer;
-            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            width: 36px; height: 36px; border: none; color: white;
+            background: transparent; cursor: pointer;
             display: flex; align-items: center; justify-content: center;
             transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), opacity 0.25s ease, background 0.25s ease;
             z-index: 5; opacity: 0.75;
         }
-        .mini-carousel-arrow img {
-            width: 28px; height: 28px; object-fit: contain;
-            filter: brightness(0) invert(1) drop-shadow(0 1px 3px rgba(0,0,0,0.4));
-        }
-        .mini-carousel-arrow:hover {
-            opacity: 1; background: rgba(255,255,255,0.3);
-            transform: translateY(-50%) scale(1.12);
-        }
         .mini-carousel-arrow--prev { left: 0; }
         .mini-carousel-arrow--next { right: 0; }
-
-        /* 小型轮播指示器 */
-        .mini-carousel-indicators {
-            display: flex; justify-content: center; gap: 8px; margin-top: 14px;
-        }
-        .mini-carousel-indicator {
-            width: 10px; height: 10px; border-radius: 50%;
-            border: 1px solid var(--border2);
-            background: rgba(0,0,0,0.08); cursor: pointer;
-            transition: transform 0.25s ease, background 0.25s ease;
-        }
-        .mini-carousel-indicator.active {
-            background: var(--text); transform: scale(1.18);
-        }
 
         /* 移动端适配 */
         @media (max-width: 768px) {
@@ -252,28 +242,28 @@
             .feature-section { padding: 20px 2% 32px; }
         }
 
-        /* ========== Main Page — Page Loader ========== */
-        .page-loader {
-            position: fixed; inset: 0; z-index: 10000;
-            background: #ffffff;
-            display: flex; align-items: center; justify-content: center;
-            transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s;
+        /* 首帧直接显示完整字标。首轮轻触过后，仅等待中的字母继续提示进度。 */
+        .page-loader { background: #fff; transition: opacity 0.2s ease-out, visibility 0s linear 0.2s; }
+        .loader-mark { width: min(56vw, 36vh, 316px); height: auto; overflow: visible; }
+        .loader-mark > use { fill: #161720; }
+        .loader-mark:not(.opening) > use:not(.ready) { fill: #aeb2bf; }
+        @media (prefers-reduced-motion: no-preference) {
+            .loader-mark.opening > use {
+                animation: letterTap .46s ease-in-out calc(var(--i) * .09s);
+            }
+            @keyframes letterTap {
+                0%, 80%, 100% { fill: #161720; transform: translateY(0); }
+                38% { fill: var(--theme); transform: translateY(-6px); }
+            }
+            .loader-mark:not(.opening) > use:not(.ready) {
+                animation: letterPulse 1.65s ease-in-out infinite;
+                animation-delay: calc(var(--i) * .115s - .3s);
+            }
+            @keyframes letterPulse {
+                0%, 52%, 100% { fill: #aeb2bf; transform: translateY(0); }
+                24% { fill: var(--theme); transform: translateY(-6px); }
+            }
         }
-        .page-loader.hidden {
-            opacity: 0; visibility: hidden; pointer-events: none;
-        }
-        .loader-image {
-            max-width: 80%;
-            max-height: 50%;
-            object-fit: contain;
-            animation: loaderFadeIn 1.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        }
-        @keyframes loaderFadeIn {
-            0%   { opacity: 0; transform: scale(0.92); }
-            30%  { opacity: 1; transform: scale(1); }
-            100% { opacity: 1; transform: scale(1); }
-        }
-        .carousel-section { animation: fadeIn 0.6s ease both; }
         .mini-carousel-section.has-data { animation: fadeInUp 0.5s ease both; }
         .feature-card { animation: fadeInUp 0.5s ease both; }
         .feature-card:nth-child(1){animation-delay:0.05s} .feature-card:nth-child(2){animation-delay:0.1s}
@@ -281,6 +271,7 @@
         .feature-card:nth-child(5){animation-delay:0.25s} .feature-card:nth-child(6){animation-delay:0.3s}
         .feature-card:nth-child(7){animation-delay:0.35s} .feature-card:nth-child(8){animation-delay:0.4s}
         @media (prefers-reduced-motion: reduce) {
+            .page-loader { transition: none; }
             .feature-card { animation: none; }
             .feature-card-image { transition: none; }
         }
@@ -288,8 +279,23 @@
 </head>
 <body>
 
-<div class="page-loader" id="pageLoader">
-    <img class="loader-image" src="KOOMZE_START.png" alt="KOOMZE" />
+<div class="page-loader" id="pageLoader" role="status">
+    <svg class="loader-mark opening" viewBox="0 0 674 101" role="img" aria-label="KOOMZE">
+        <!-- 直接内嵌字形，慢网下无需先下载开场图片。 -->
+        <defs>
+            <path id="markK" d="M0 101 28 0H60L53.5 24 86 0H124L43 60 32 101ZM51 61 76.5 42 95 101H63Z"/>
+            <path id="markO" d="M150 0H212Q233 0 228 22L215 69H183L195 25H153.5L140 75H213L211 82Q204 101 184 101H125Q101 101 107 78L122 24Q129 0 150 0Z"/>
+            <path id="markM" d="M350 0H448Q469 0 464 22L442.5 101H411L431.5 25H418L397.5 101H366L386.5 25H343ZM341 31H372.5L353.5 101H322Z"/>
+            <path id="markZ" d="M475 0H574L567 25H468ZM515 31H556L499 75H553.5L546.5 101H447L454 75Z"/>
+            <path id="markE" d="M579 0H674L667 25H572ZM571 31H603L601 39H656.5L650.5 61H595L591 75H653.5L646 101H551.5Z"/>
+        </defs>
+        <use href="#markK" style="--i:0"/>
+        <use href="#markO" style="--i:1"/>
+        <use href="#markO" x="110.5" style="--i:2"/>
+        <use href="#markM" style="--i:3"/>
+        <use href="#markZ" style="--i:4"/>
+        <use href="#markE" style="--i:5"/>
+    </svg>
 </div>
 
 <div class="top-bar" id="topBar">
@@ -297,7 +303,7 @@
         <img class="logo-img" src="Pictures/components/KOOMZE.png" alt="KOOMZE">
     </a>
     <div class="nav-links">
-        <a href="Main.html" class="nav-link active"><img class="nav-icon" src="Pictures/components/主页.svg" alt=""><span class="lang-zh">主页</span><span class="lang-tw">首頁</span><span class="lang-en">Home</span></a>
+        <a href="Main.html" class="nav-link active"><i data-icon="home"></i><span class="lang-zh">主页</span><span class="lang-tw">首頁</span><span class="lang-en">Home</span></a>
         <div class="dropdown">
             <a href="Product.html?category=keyboard" class="dropdown-toggle"><span class="lang-zh">键盘</span><span class="lang-tw">鍵盤</span><span class="lang-en">Keyboards</span></a>
             <div class="dropdown-menu" data-category="keyboard"></div>
@@ -318,8 +324,8 @@
             <a href="Product.html?category=camera" class="dropdown-toggle"><span class="lang-zh">相机</span><span class="lang-tw">相機</span><span class="lang-en">Camera</span></a>
             <div class="dropdown-menu" data-category="camera"></div>
         </div>
-        <a href="Product.html?view=driver" class="nav-link"><img class="nav-icon" src="Pictures/components/驱动.svg" alt=""><span class="lang-zh">驱动支持</span><span class="lang-tw">驅動支援</span><span class="lang-en">Drivers</span></a>
-        <a href="KeyboardTester-main/index.html" class="nav-link"><img class="nav-icon" src="Pictures/components/键盘.svg" alt=""><span class="lang-zh">键盘测试</span><span class="lang-tw">鍵盤測試</span><span class="lang-en">Keyboard Test</span></a>
+        <a href="Product.html?view=driver" class="nav-link"><i class="site-icon icon-driver" aria-hidden="true"></i><span class="lang-zh">驱动支持</span><span class="lang-tw">驅動支援</span><span class="lang-en">Drivers</span></a>
+        <a href="KeyboardTester-main/index.html" class="nav-link"><i data-icon="test"></i><span class="lang-zh">键盘测试</span><span class="lang-tw">鍵盤測試</span><span class="lang-en">Keyboard Test</span></a>
     </div>
     <div class="top-right">
         <label class="lang-switch" title="切换语言">
@@ -336,8 +342,8 @@
     <div class="carousel-section">
         <div class="carousel-window" id="carouselWindow">
             <div class="carousel-track" id="carouselTrack"></div>
-            <button class="carousel-arrow carousel-arrow--prev" id="carouselPrev" aria-label="Previous slide"><img src="Pictures/components/左 左.svg" alt="上一张"></button>
-            <button class="carousel-arrow carousel-arrow--next" id="carouselNext" aria-label="Next slide"><img src="Pictures/components/右 右.svg" alt="下一张"></button>
+            <button class="carousel-arrow carousel-arrow--prev" id="carouselPrev" aria-label="Previous slide"><i data-icon="back"></i></button>
+            <button class="carousel-arrow carousel-arrow--next" id="carouselNext" aria-label="Next slide"><i data-icon="forward"></i></button>
         </div>
         <div class="carousel-indicators" id="carouselIndicators"></div>
     </div>
@@ -346,8 +352,8 @@
 <section class="mini-carousel-section" id="miniCarouselSection">
     <div class="mini-carousel-window" id="miniCarouselWindow">
         <div class="mini-carousel-track" id="miniCarouselTrack"></div>
-        <button class="mini-carousel-arrow mini-carousel-arrow--prev" id="miniCarouselPrev" aria-label="Previous slide"><img src="Pictures/components/左 左.svg" alt="上一张"></button>
-        <button class="mini-carousel-arrow mini-carousel-arrow--next" id="miniCarouselNext" aria-label="Next slide"><img src="Pictures/components/右 右.svg" alt="下一张"></button>
+        <button class="mini-carousel-arrow mini-carousel-arrow--prev" id="miniCarouselPrev" aria-label="Previous slide"><i data-icon="back"></i></button>
+        <button class="mini-carousel-arrow mini-carousel-arrow--next" id="miniCarouselNext" aria-label="Next slide"><i data-icon="forward"></i></button>
     </div>
     <div class="mini-carousel-indicators" id="miniCarouselIndicators"></div>
 </section>
@@ -368,9 +374,9 @@
     let carouselLoadFailed = false;
     let productNameMap = {}; // productId → name
 
-    async function fetchFromAPI(endpoint) {
+    async function fetchFromAPI(endpoint, signal) {
         try {
-            const res = await fetch(endpoint);
+            const res = await fetch(endpoint, { signal });
             if (!res.ok) throw new Error('HTTP ' + res.status);
             const data = await res.json();
             if (!Array.isArray(data)) throw new Error('数据格式错误');
@@ -390,33 +396,95 @@
         return productNameMap[pid] || fallbackTitle || pid || 'KOOMZE';
     }
 
-    // 初始化所有数据
+    const loader = document.getElementById('pageLoader');
+    const mark = loader.querySelector('.loader-mark');
+    const letters = mark.querySelectorAll('use');
+    // 首轮和请求并行。动画已结束或用户偏好减弱动效时，直接由首屏就绪时间决定退场。
+    const opening = Promise.allSettled(mark.getAnimations({ subtree: true })
+        .filter(animation => animation.animationName === 'letterTap')
+        .map(animation => animation.finished)
+    ).then(() => mark.classList.remove('opening'));
+    const fallbackImage = 'Pictures/components/KOOMZE.png';
+    const loadTimeout = 15000;
+    let heroImage;
+
+    function imageSource(src) {
+        return heroImage && heroImage.src === src ? heroImage.url : src;
+    }
+
+    function markLoaded(count) {
+        for (let i = 0; i < count; i++) letters[i].classList.add('ready');
+    }
+
+    // 仅跟踪首张站内图片。复用下载结果给主图、循环副本和缩略图。
+    function downloadHero(src) {
+        let url;
+        try { url = new URL(src, document.baseURI); }
+        catch { return null; }
+        if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return null;
+
+        return new Promise(resolve => {
+            const request = new XMLHttpRequest();
+            request.open('GET', url);
+            request.responseType = 'blob';
+            // 只在传输停滞时中止，慢速但持续的下载不受总时长限制。
+            let idle;
+            function resetIdle() {
+                clearTimeout(idle);
+                idle = setTimeout(() => request.abort(), loadTimeout);
+            }
+            request.onprogress = event => {
+                resetIdle();
+                if (event.lengthComputable && event.total > 0) {
+                    // K 表示配置已到达，OOMZ 各对应 20%，E 等待首图解码。
+                    markLoaded(1 + Math.min(4, Math.floor(5 * event.loaded / event.total)));
+                }
+            };
+            request.onloadend = () => {
+                clearTimeout(idle);
+                if (request.status >= 200 && request.status < 300 && request.response?.size) {
+                    markLoaded(5);
+                    resolve(URL.createObjectURL(request.response));
+                } else {
+                    resolve(fallbackImage);
+                }
+            };
+            resetIdle();
+            request.send();
+        });
+    }
+
     async function initData(isCurrent) {
-        // ⚡ 并行获取：轮播 + 标签 + 产品列表
-        const [carouselData, featuresData, products] = await Promise.all([
-            fetchFromAPI('/api/content/home-carousel'),
-            fetchFromAPI('/api/content/home-tag'),
-            fetchProducts()  // 复用 common.js 的缓存 fetch
-        ]);
+        // 产品名称与轮播配置并行请求。下方推荐位不影响开场。
+        const signal = AbortSignal.timeout?.(loadTimeout);
+        const productsRequest = fetchProducts(signal);
+        const carouselData = await fetchFromAPI('/api/content/home-carousel', signal);
         if (!isCurrent()) return;
-        buildProductNameMap(products);
-
-        // 轮播数据
-        carouselLoadFailed = carouselData === null;
-        if (Array.isArray(carouselData)) {
-            CAROUSEL_ITEMS = carouselData.map(item => ({
-                id: item._id, pid: item.productId,
-                img: item.image,
-                title: resolveName(item, ''),
-                description: item.description || '',
-                link: 'product-detail.html?id=' + encodeURIComponent(item.productId || '')
-            }));
-        } else {
-            CAROUSEL_ITEMS = [];
+        const first = carouselData?.[0]?.image;
+        const entering = !loader.classList.contains('hidden');
+        if (entering) markLoaded(1);
+        const downloaded = entering && first ? await downloadHero(first) : null;
+        const products = await productsRequest;
+        if (!isCurrent()) {
+            if (downloaded && downloaded !== fallbackImage) URL.revokeObjectURL(downloaded);
+            return;
         }
+        if (heroImage && (heroImage.src !== first || downloaded)) {
+            URL.revokeObjectURL(heroImage.url);
+            heroImage = null;
+        }
+        if (downloaded && downloaded !== fallbackImage) heroImage = { src: first, url: downloaded };
+        buildProductNameMap(products);
+        carouselLoadFailed = carouselData === null;
+        CAROUSEL_ITEMS = (carouselData || []).map(item => ({
+            id: item._id, pid: item.productId,
+            img: item.image === first && downloaded ? downloaded : imageSource(item.image) || fallbackImage,
+            title: resolveName(item, ''),
+            description: item.description || '',
+            link: 'product-detail.html?id=' + encodeURIComponent(item.productId || '')
+        }));
         CAROUSEL_REAL_SLIDE_COUNT = CAROUSEL_ITEMS.length;
-
-        return { products, featuresData };
+        return products;
     }
 
     // 渲染产品卡片区域（feature grid）
@@ -441,7 +509,7 @@
                     <div class="feature-card-overlay">
                         <span class="feature-title">${title}${descHTML}</span>
                         <span class="feature-card-image-status"><span class="lang-zh">图片暂不可用</span><span class="lang-tw">圖片暫不可用</span><span class="lang-en">Image unavailable</span></span>
-                        <span class="feature-card-btn"><img src="Pictures/components/查看.svg" alt="">查看详情</span>
+                        <span class="feature-card-btn">${viewDetails}</span>
                     </div>
                 </a>
             `;
@@ -465,6 +533,56 @@
             image.loading = inViewport ? 'eager' : 'lazy';
             image.src = url;
         });
+    }
+
+    // 共用缩略图导航。描边跟随自动播放计时，单张商品不显示分页。
+    const slideDuration = 5000;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const viewDetails = '<span class="lang-zh">查看详情</span><span class="lang-tw">查看詳情</span><span class="lang-en">View details</span>' + siteIcon('forward');
+
+    function renderPreviews(container, items, className) {
+        if (items.length <= 1) {
+            container.replaceChildren();
+            return;
+        }
+        container.innerHTML = items.map((item, index) => {
+            const name = item.title || item.name || productNameMap[item.productId] || item.productId || 'KOOMZE';
+            const image = item.image || item.img || item.fgImage || item.bgImage;
+            const label = (index + 1) + ' / ' + items.length + ' · ' + name;
+            return `<button type="button" class="${className} slide-preview" data-index="${index}"
+                        aria-label="${escapeHTML(label)}" title="${escapeHTML(name)}">
+                <img alt="" src="${escapeHTML(image)}">
+                <svg aria-hidden="true" viewBox="0 0 84 52">
+                    <path pathLength="1" d="M1.5 1.5H82.5V50.5H1.5Z"/>
+                </svg>
+            </button>`;
+        }).join('');
+        selectPreview(container, 0);
+    }
+
+    function selectPreview(container, index) {
+        const current = container.children[index];
+        if (!current || current.hasAttribute('aria-current')) return;
+        container.querySelector('[aria-current]')?.removeAttribute('aria-current');
+        current.setAttribute('aria-current', 'true');
+        if (container.scrollWidth > container.clientWidth) {
+            container.scrollLeft = current.offsetLeft - (container.clientWidth - current.offsetWidth) / 2;
+        }
+    }
+
+    function startPlayback(container, advance) {
+        if (container.childElementCount < 2 || reducedMotion.matches) return null;
+        function countdown() {
+            const frame = container.querySelector('[aria-current] path');
+            if (!frame) return;
+            frame.getAnimations().forEach(animation => animation.cancel());
+            frame.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], slideDuration);
+        }
+        countdown();
+        return setInterval(() => {
+            advance();
+            countdown();
+        }, slideDuration);
     }
 
     // ========== 小型叠加轮播（产品穿出卡片效果） ==========
@@ -539,7 +657,7 @@
                     <div class="mini-card-info">
                         <div class="mini-card-name">${name}</div>
                         ${descHTML}
-                        <a class="mini-card-btn" href="${link}"><img src="Pictures/components/查看.svg" alt="">查看详情</a>
+                        <a class="mini-card-btn" href="${link}">${viewDetails}</a>
                     </div>
                 </div>
             </div>`;
@@ -566,22 +684,11 @@
         if (prevBtn) prevBtn.style.display = '';
         if (nextBtn) nextBtn.style.display = '';
 
-        // 无限循环：克隆首尾（2 条及以上）
-        if (miniCarouselRealCount === 2) {
-            // 2 条时克隆到足够数量用于循环
-            track.innerHTML = makeSlideHTML(items[1])
-                + makeSlideHTML(items[0]) + makeSlideHTML(items[1])
-                + makeSlideHTML(items[0]);
-        } else {
-            track.innerHTML = makeSlideHTML(items[miniCarouselRealCount - 1])
-                + items.map(item => makeSlideHTML(item)).join('')
-                + makeSlideHTML(items[0]);
-        }
+        // 末尾补齐一屏，最后一张向前切换时右侧也有完整的三张卡片。
+        const trailing = [0, 1, 2].map(i => items[i % items.length]);
+        track.innerHTML = [items[items.length - 1], ...items, ...trailing].map(makeSlideHTML).join('');
 
-        // 渲染指示器
-        indicators.innerHTML = items.map((_, i) =>
-            `<button class="mini-carousel-indicator${i === 0 ? ' active' : ''}" data-index="${i}" aria-label="Slide ${i + 1}"></button>`
-        ).join('');
+        renderPreviews(indicators, items, 'mini-carousel-indicator');
 
         // 初始位置（跳过克隆的第一张）
         track.style.transition = 'none';
@@ -597,8 +704,7 @@
     }
 
     function updateMiniIndicators(index) {
-        const dots = document.querySelectorAll('.mini-carousel-indicator');
-        dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+        selectPreview(document.getElementById('miniCarouselIndicators'), index);
     }
 
     function setMiniCarouselPos(index, animated = true) {
@@ -615,8 +721,9 @@
         miniCurrentIndex = index;
         const actualIndex = miniCurrentIndex < 0 ? miniCarouselRealCount - 1
             : miniCurrentIndex >= miniCarouselRealCount ? 0 : miniCurrentIndex;
+        if (reducedMotion.matches) miniCurrentIndex = actualIndex;
         updateMiniIndicators(actualIndex);
-        setMiniCarouselPos(miniCurrentIndex, true);
+        setMiniCarouselPos(miniCurrentIndex, !reducedMotion.matches);
     }
 
     function nextMiniSlide() {
@@ -631,8 +738,7 @@
 
     function startMiniAutoScroll() {
         if (miniTimer) clearInterval(miniTimer);
-        if (miniCarouselRealCount <= 1) return;
-        miniTimer = setInterval(nextMiniSlide, 5000);
+        miniTimer = startPlayback(document.getElementById('miniCarouselIndicators'), nextMiniSlide);
     }
 
     function initMiniCarouselEvents() {
@@ -651,8 +757,14 @@
         // 过渡结束 — 无缝循环重置
         const track = document.getElementById('miniCarouselTrack');
         if (!track) return;
-        track.addEventListener('transitionstart', () => { miniTransitioning = true; });
-        track.addEventListener('transitionend', () => {
+        track.addEventListener('transitionstart', e => {
+            if (e.target === track && e.propertyName === 'transform') miniTransitioning = true;
+        });
+        track.addEventListener('transitioncancel', e => {
+            if (e.target === track) miniTransitioning = false;
+        });
+        track.addEventListener('transitionend', e => {
+            if (e.target !== track || e.propertyName !== 'transform') return;
             miniTransitioning = false;
             if (miniCurrentIndex >= miniCarouselRealCount) {
                 miniCurrentIndex = 0;
@@ -713,11 +825,11 @@
             const descHTML = item.description ? `<div class="carousel-desc">${escapeHTML(item.description)}</div>` : '';
             return `
             <div class="carousel-slide">
-                <img src="${escapeHTML(item.img)}" alt="${escapeHTML(item.title)}" onerror="this.src='https://placehold.co/1200x520/12141d/e8e9f0?text=KOOMZE'">
+                <img src="${escapeHTML(item.img)}" alt="${escapeHTML(item.title)}" onerror="this.onerror=null;this.src='Pictures/components/KOOMZE.png'">
                 <div class="carousel-overlay">
                     <div class="carousel-title">${escapeHTML(item.title)}</div>
                     ${descHTML}
-                    <a class="carousel-btn" href="${item.link || '#'}"><img src="Pictures/components/查看.svg" alt="">查看详情</a>
+                    <a class="carousel-btn" href="${item.link || '#'}">${viewDetails}</a>
                 </div>
             </div>`;
         };
@@ -729,9 +841,7 @@
         allSlides[0].setAttribute('data-index', '-1');
         for (let i = 1; i <= CAROUSEL_REAL_SLIDE_COUNT; i++) allSlides[i].setAttribute('data-index', String(i - 1));
         allSlides[allSlides.length - 1].setAttribute('data-index', String(CAROUSEL_REAL_SLIDE_COUNT));
-        indicators.innerHTML = CAROUSEL_ITEMS.map((_, index) =>
-            `<button class="carousel-indicator${index===0 ? ' active' : ''}" data-index="${index}" aria-label="Slide ${index+1}"></button>`
-        ).join('');
+        renderPreviews(indicators, CAROUSEL_ITEMS, 'carousel-indicator');
 
         const trackNode = document.getElementById('carouselTrack');
         trackNode.style.transform = 'translateX(0)';
@@ -746,8 +856,7 @@
     }
 
     function updateIndicators(index) {
-        const indicators = document.querySelectorAll('.carousel-indicator');
-        indicators.forEach((dot, i) => dot.classList.toggle('active', i === index));
+        selectPreview(document.getElementById('carouselIndicators'), index);
     }
 
     function updateSlideActiveClass(index) {
@@ -774,9 +883,10 @@
             currentSlideIndex = index;
         }
         const actualIndex = currentSlideIndex < 0 ? CAROUSEL_REAL_SLIDE_COUNT - 1 : currentSlideIndex >= CAROUSEL_REAL_SLIDE_COUNT ? 0 : currentSlideIndex;
+        if (reducedMotion.matches) currentSlideIndex = actualIndex;
         updateIndicators(actualIndex);
         updateSlideActiveClass(actualIndex);
-        setCarouselPosition(currentSlideIndex, true);
+        setCarouselPosition(currentSlideIndex, !reducedMotion.matches);
     }
 
     function nextCarouselSlide() {
@@ -791,9 +901,7 @@
 
     function startCarouselAutoScroll() {
         if (carouselTimer) clearInterval(carouselTimer);
-        carouselTimer = null;
-        if (CAROUSEL_REAL_SLIDE_COUNT <= 1) return;
-        carouselTimer = setInterval(nextCarouselSlide, 5000);
+        carouselTimer = startPlayback(document.getElementById('carouselIndicators'), nextCarouselSlide);
     }
 
     function initCarouselIndicators() {
@@ -814,8 +922,14 @@
         carouselTransitionResetInitialized = true;
         const trackNode = document.getElementById('carouselTrack');
         if (!trackNode) return;
-        trackNode.addEventListener('transitionstart', () => { carouselTransitioning = true; });
-        trackNode.addEventListener('transitionend', () => {
+        trackNode.addEventListener('transitionstart', e => {
+            if (e.target === trackNode && e.propertyName === 'transform') carouselTransitioning = true;
+        });
+        trackNode.addEventListener('transitioncancel', e => {
+            if (e.target === trackNode) carouselTransitioning = false;
+        });
+        trackNode.addEventListener('transitionend', e => {
+            if (e.target !== trackNode || e.propertyName !== 'transform') return;
             carouselTransitioning = false;
             if (currentSlideIndex === CAROUSEL_REAL_SLIDE_COUNT) {
                 currentSlideIndex = 0;
@@ -866,29 +980,62 @@
         });
     }
 
+    reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) {
+            // 切换偏好时立即定位到当前项，避免正在滑动的轨道锁住手动翻页。
+            carouselTransitioning = miniTransitioning = false;
+            updateCarouselState(currentSlideIndex);
+            updateMiniCarouselState(miniCurrentIndex);
+        }
+        document.querySelectorAll('.slide-preview path').forEach(path =>
+            path.getAnimations().forEach(animation => animation.cancel()));
+        startCarouselAutoScroll();
+        startMiniAutoScroll();
+    });
+
     let homeRefreshId = 0;
 
     async function refreshUI() {
         const refreshId = ++homeRefreshId;
         const isCurrent = () => refreshId === homeRefreshId;
-        const data = await initData(isCurrent);
+        const features = fetchFromAPI('/api/content/home-tag');
+        const products = await initData(isCurrent);
         if (!isCurrent()) return;
         renderCarousel();
         initCarouselIndicators();
         initCarouselTransitionReset();
         initCarouselResize();
         updateCarouselState(0);
-        startCarouselAutoScroll();
-        const { products, featuresData } = data;
-        const cards = Array.isArray(featuresData) ? featuresData.map(item => ({
-            pid: item.productId,
-            img: item.image,
-            title: resolveName(item, ''),
-            description: item.description || ''
-        })) : [];
-        renderFeatureCards(cards, !Array.isArray(featuresData));
         initDynamicNav(products);
-        await initMiniCarousel(isCurrent);
+
+        features.then(items => {
+            if (!isCurrent()) return;
+            const cards = (items || []).map(item => ({
+                pid: item.productId,
+                img: imageSource(item.image),
+                title: resolveName(item, ''),
+                description: item.description || ''
+            }));
+            renderFeatureCards(cards, !items);
+        });
+        initMiniCarousel(isCurrent);
+
+        // 主图解码后再启动轮播，避免慢网下用户错过第一张。
+        const first = document.querySelector('.carousel-slide[data-index="0"] > img');
+        if (first && !loader.classList.contains('hidden')) {
+            let idle;
+            try {
+                await Promise.race([
+                    first.decode(),
+                    new Promise(resolve => { idle = setTimeout(resolve, loadTimeout); })
+                ]);
+            } catch {
+                // 图片失败时由轮播的 onerror 展示备用图。
+            } finally {
+                clearTimeout(idle);
+            }
+        }
+        if (isCurrent() && loader.classList.contains('hidden')) startCarouselAutoScroll();
     }
 
     function initScrollEffect() {
@@ -899,29 +1046,16 @@
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
-        // initCommon 回调仅在切换语言时触发
         initCommon(refreshUI);
-        await refreshUI();
-        initFooterSocial();
         initScrollEffect();
-
-        /* Page loader — fade in image → hold → fade out */
-        const loader = document.getElementById('pageLoader');
-        if (loader) {
-            const HOLD_DURATION = 100; 
-            let loaderHidden = false;
-            function hideLoader() {
-                if (loaderHidden) return;
-                loaderHidden = true;
-                loader.classList.add('hidden');
-            }
-            window.addEventListener('load', () => {
-                const elapsed = performance.now();
-                const delay = Math.max(HOLD_DURATION - elapsed, 300);
-                setTimeout(hideLoader, delay);
-            });
-            /* fallback */
-            setTimeout(hideLoader, HOLD_DURATION + 1500);
+        initFooterSocial();
+        try {
+            await refreshUI();
+        } finally {
+            markLoaded(letters.length);
+            await opening;
+            loader.classList.add('hidden');
+            startCarouselAutoScroll();
         }
     });
 </script>
